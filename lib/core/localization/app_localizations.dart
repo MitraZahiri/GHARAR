@@ -216,6 +216,12 @@ class AppLocalizations {
       'journalSearchHint': 'Search your memories',
       'journalSearchClear': 'Clear search',
       'journalNoMatch': 'No memories match your search.',
+      // On this day
+      'flashbackTitle': 'On this day',
+      'flashbackYearOne': '1 year ago',
+      'flashbackYears': '{n} years ago',
+      'flashbackMonthOne': '1 month ago',
+      'flashbackMonths': '{n} months ago',
     },
 
     // ==========================================
@@ -403,6 +409,12 @@ class AppLocalizations {
       'journalSearchHint': 'Anılarınızda arayın',
       'journalSearchClear': 'Aramayı temizle',
       'journalNoMatch': 'Aramanızla eşleşen anı yok.',
+      // On this day
+      'flashbackTitle': 'Geçmişte bugün',
+      'flashbackYearOne': '1 yıl önce',
+      'flashbackYears': '{n} yıl önce',
+      'flashbackMonthOne': '1 ay önce',
+      'flashbackMonths': '{n} ay önce',
     },
 
     // ==========================================
@@ -575,6 +587,12 @@ class AppLocalizations {
       'journalSearchHint': 'ابحثا في ذكرياتكما',
       'journalSearchClear': 'مسح البحث',
       'journalNoMatch': 'لا توجد ذكريات تطابق البحث.',
+      // On this day
+      'flashbackTitle': 'في مثل هذا اليوم',
+      'flashbackYearOne': 'قبل سنة',
+      'flashbackYears': 'عدد السنوات الماضية: {n}',
+      'flashbackMonthOne': 'قبل شهر',
+      'flashbackMonths': 'قبل {n} أشهر',
     },
 
     // ==========================================
@@ -753,6 +771,12 @@ class AppLocalizations {
       'journalSearchHint': 'جست‌وجو در خاطرات',
       'journalSearchClear': 'پاک کردن جست‌وجو',
       'journalNoMatch': 'خاطره‌ای با این جست‌وجو پیدا نشد.',
+      // On this day
+      'flashbackTitle': 'در چنین روزی',
+      'flashbackYearOne': 'یک سال پیش',
+      'flashbackYears': '{n} سال پیش',
+      'flashbackMonthOne': 'یک ماه پیش',
+      'flashbackMonths': '{n} ماه پیش',
     },
 
     // ==========================================
@@ -936,6 +960,12 @@ class AppLocalizations {
       'journalSearchHint': 'Erinnerungen durchsuchen',
       'journalSearchClear': 'Suche löschen',
       'journalNoMatch': 'Keine Erinnerung passt zu deiner Suche.',
+      // On this day
+      'flashbackTitle': 'An diesem Tag',
+      'flashbackYearOne': 'vor 1 Jahr',
+      'flashbackYears': 'vor {n} Jahren',
+      'flashbackMonthOne': 'vor 1 Monat',
+      'flashbackMonths': 'vor {n} Monaten',
     },
 
     // ==========================================
@@ -1115,6 +1145,12 @@ class AppLocalizations {
       'journalSearchHint': 'Busca en vuestros recuerdos',
       'journalSearchClear': 'Borrar búsqueda',
       'journalNoMatch': 'Ningún recuerdo coincide con la búsqueda.',
+      // On this day
+      'flashbackTitle': 'Un día como hoy',
+      'flashbackYearOne': 'hace 1 año',
+      'flashbackYears': 'hace {n} años',
+      'flashbackMonthOne': 'hace 1 mes',
+      'flashbackMonths': 'hace {n} meses',
     },
 
     // ==========================================
@@ -1296,6 +1332,12 @@ class AppLocalizations {
       'journalSearchHint': 'Rechercher dans vos souvenirs',
       'journalSearchClear': 'Effacer la recherche',
       'journalNoMatch': 'Aucun souvenir ne correspond à la recherche.',
+      // On this day
+      'flashbackTitle': 'Ce jour-là',
+      'flashbackYearOne': 'il y a 1 an',
+      'flashbackYears': 'il y a {n} ans',
+      'flashbackMonthOne': 'il y a 1 mois',
+      'flashbackMonths': 'il y a {n} mois',
     },
 
     // ==========================================
@@ -1475,6 +1517,12 @@ class AppLocalizations {
       'journalSearchHint': 'Cerca nei vostri ricordi',
       'journalSearchClear': 'Cancella ricerca',
       'journalNoMatch': 'Nessun ricordo corrisponde alla ricerca.',
+      // On this day
+      'flashbackTitle': 'In questo giorno',
+      'flashbackYearOne': '1 anno fa',
+      'flashbackYears': '{n} anni fa',
+      'flashbackMonthOne': '1 mese fa',
+      'flashbackMonths': '{n} mesi fa',
     },
   };
 

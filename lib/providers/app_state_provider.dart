@@ -19,6 +19,7 @@ import '../core/localization/app_language.dart';
 import '../core/localization/app_localizations.dart';
 import '../core/utils/connection_streak.dart';
 import '../core/utils/daily_question.dart';
+import '../core/utils/on_this_day.dart';
 import '../core/utils/person_name.dart';
 import '../core/utils/relationship_milestone.dart';
 import '../services/home_widget_service.dart';
@@ -178,6 +179,8 @@ class AppStateProvider extends ChangeNotifier {
   List<ChallengeModel> get challenges => _challenges;
   List<SharedInterestModel> get sharedInterests => _sharedInterests;
   List<JournalEntryModel> get journalEntries => _journalEntries;
+  MemoryFlashback? get memoryFlashback =>
+      memoryOnThisDay(_journalEntries, _clock());
   List<MilestoneModel> get milestones => _milestones;
   List<SpecialDateModel> get specialDates => _specialDates;
   List<AIMessageModel> get aiMessages => _aiMessages;
@@ -1395,7 +1398,7 @@ class AppStateProvider extends ChangeNotifier {
       notes: notes.trim(),
       authorId: activePartner.id,
       authorName: activePartner.name,
-      date: DateTime.now(),
+      date: _clock(),
       moodEmoji: moodEmoji,
       questionSnippet: questionSnippet,
       tags: tags,

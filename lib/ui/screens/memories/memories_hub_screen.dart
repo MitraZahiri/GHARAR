@@ -11,6 +11,7 @@ import '../../../providers/app_state_provider.dart';
 import '../../widgets/confirm_delete_dialog.dart';
 import '../../widgets/glass_card.dart';
 import '../../widgets/journal_filter_bar.dart';
+import '../../widgets/memory_flashback_card.dart';
 import '../../widgets/romantic_app_bar.dart';
 import 'add_memory_modal.dart';
 import 'special_dates_screen.dart';
@@ -211,6 +212,7 @@ class _CoupleJournalTabViewState extends State<CoupleJournalTabView> {
         if (index == 0) {
           return Column(
             children: [
+              const MemoryFlashbackCard(),
               JournalFilterBar(
                 controller: _searchController,
                 moods: moods,
