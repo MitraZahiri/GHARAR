@@ -86,7 +86,9 @@ class _QuestionVaultScreenState extends State<QuestionVaultScreen> {
           // Intensity Sub-filter
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-            child: Row(
+            child: Wrap(
+              spacing: 6,
+              crossAxisAlignment: WrapCrossAlignment.center,
               children: [
                 Text(
                   isTr ? 'Yoğunluk:' : 'Intensity:',
@@ -94,15 +96,13 @@ class _QuestionVaultScreenState extends State<QuestionVaultScreen> {
                     isDark: isDark,
                   ).copyWith(fontWeight: FontWeight.w700),
                 ),
-                const SizedBox(width: 10),
                 IntensityChoiceChip(
-                  label: 'All',
+                  label: isTr ? 'Tümü' : 'All',
                   isSelected: _selectedIntensity == null,
                   onSelected: (selected) {
                     setState(() => _selectedIntensity = null);
                   },
                 ),
-                const SizedBox(width: 6),
                 IntensityChoiceChip(
                   label: '🌱',
                   isSelected:
@@ -115,7 +115,6 @@ class _QuestionVaultScreenState extends State<QuestionVaultScreen> {
                     );
                   },
                 ),
-                const SizedBox(width: 6),
                 IntensityChoiceChip(
                   label: '🌿',
                   isSelected:
@@ -128,7 +127,6 @@ class _QuestionVaultScreenState extends State<QuestionVaultScreen> {
                     );
                   },
                 ),
-                const SizedBox(width: 6),
                 IntensityChoiceChip(
                   label: '🌺',
                   isSelected: _selectedIntensity == QuestionIntensity.deepSoul,
@@ -165,32 +163,41 @@ class _QuestionVaultScreenState extends State<QuestionVaultScreen> {
                       itemCount: filtered.length,
                       itemBuilder: (context, index) {
                         final q = filtered[index];
-                        final isAnswered = context
-                            .select<AppStateProvider, bool>(
-                              (p) => p.getAnswersForQuestion(q.id).isNotEmpty,
-                            );
-                        final isBoth = context.select<AppStateProvider, bool>(
-                          (p) => p.isBothAnswered(q.id),
-                        );
+                        // Own context: only this card rebuilds when its
+                        // answers change.
+                        return Builder(
+                          builder: (context) {
+                            final isAnswered = context.select<
+                              AppStateProvider,
+                              bool
+                            >((p) => p.getAnswersForQuestion(q.id).isNotEmpty);
+                            final isBoth = context
+                                .select<AppStateProvider, bool>(
+                                  (p) => p.isBothAnswered(q.id),
+                                );
 
-                        return QuestionVaultItemCard(
-                          question: q,
-                          isAnswered: isAnswered,
-                          isBoth: isBoth,
-                          isDark: isDark,
-                          isTr: isTr,
-                          onTap: () {
-                            final provider = context.read<AppStateProvider>();
-                            final realIdx = provider.questions.indexOf(q);
-                            if (realIdx != -1) {
-                              provider.setQuestionIndex(realIdx);
-                            }
-                            Navigator.of(context).pushReplacement(
-                              MaterialPageRoute(
-                                builder:
-                                    (context) =>
-                                        DailyQuestionScreen(initialQuestion: q),
-                              ),
+                            return QuestionVaultItemCard(
+                              question: q,
+                              isAnswered: isAnswered,
+                              isBoth: isBoth,
+                              isDark: isDark,
+                              isTr: isTr,
+                              onTap: () {
+                                final provider =
+                                    context.read<AppStateProvider>();
+                                final realIdx = provider.questions.indexOf(q);
+                                if (realIdx != -1) {
+                                  provider.setQuestionIndex(realIdx);
+                                }
+                                Navigator.of(context).pushReplacement(
+                                  MaterialPageRoute(
+                                    builder:
+                                        (context) => DailyQuestionScreen(
+                                          initialQuestion: q,
+                                        ),
+                                  ),
+                                );
+                              },
                             );
                           },
                         );
@@ -324,19 +331,22 @@ class QuestionVaultItemCard extends StatelessWidget {
               children: [
                 Row(
                   children: [
-                    Text(
-                      question.categoryName(isTr).toUpperCase(),
-                      style: AppTextStyles.bodySmall(isDark: isDark).copyWith(
-                        fontWeight: FontWeight.w700,
-                        fontSize: 10,
-                        letterSpacing: 1,
-                        color:
-                            isDark
-                                ? AppColors.blushPinkDeep
-                                : AppColors.burgundyRose,
+                    Expanded(
+                      child: Text(
+                        question.categoryName(isTr).toUpperCase(),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppTextStyles.bodySmall(isDark: isDark).copyWith(
+                          fontWeight: FontWeight.w700,
+                          fontSize: 10,
+                          letterSpacing: 1,
+                          color:
+                              isDark
+                                  ? AppColors.blushPinkDeep
+                                  : AppColors.burgundyRose,
+                        ),
                       ),
                     ),
-                    const Spacer(),
                     if (isBoth)
                       Container(
                         padding: const EdgeInsets.symmetric(
