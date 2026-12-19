@@ -5,6 +5,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../../../models/special_date_model.dart';
 import '../../../providers/app_state_provider.dart';
+import '../../widgets/confirm_delete_dialog.dart';
 import '../../widgets/glass_card.dart';
 import 'add_special_date_modal.dart';
 
@@ -41,22 +42,53 @@ class SpecialDatesScreen extends StatelessWidget {
           ),
         ],
       ),
-      body: ListView.builder(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-        itemCount: dates.length,
-        itemBuilder: (context, index) {
-          final item = dates[index];
-          return SpecialDateItemTile(
-            key: ValueKey(item.id),
-            item: item,
-            isDark: isDark,
-            isTr: isTr,
-            loc: loc,
-            now: now,
-          );
-        },
-      ),
+      body:
+          dates.isEmpty
+              ? Center(
+                child: Padding(
+                  padding: const EdgeInsets.all(32),
+                  child: Text(
+                    loc.t('datesEmpty'),
+                    textAlign: TextAlign.center,
+                    style: AppTextStyles.bodyMedium(isDark: isDark),
+                  ),
+                ),
+              )
+              : ListView.builder(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 12,
+                ),
+                itemCount: dates.length,
+                itemBuilder: (context, index) {
+                  final item = dates[index];
+                  return SpecialDateItemTile(
+                    key: ValueKey(item.id),
+                    item: item,
+                    isDark: isDark,
+                    isTr: isTr,
+                    loc: loc,
+                    now: now,
+                    onDelete: () => _delete(context, item, loc, isTr),
+                  );
+                },
+              ),
     );
+  }
+
+  Future<void> _delete(
+    BuildContext context,
+    SpecialDateModel item,
+    AppLocalizations loc,
+    bool isTr,
+  ) async {
+    final provider = context.read<AppStateProvider>();
+    final confirmed = await confirmDelete(
+      context,
+      loc: loc,
+      itemName: item.title(isTr),
+    );
+    if (confirmed) provider.deleteSpecialDate(item.id);
   }
 
   void _showAddDateModal(BuildContext context) {
@@ -75,6 +107,7 @@ class SpecialDateItemTile extends StatelessWidget {
   final bool isTr;
   final AppLocalizations loc;
   final DateTime now;
+  final VoidCallback? onDelete;
 
   const SpecialDateItemTile({
     super.key,
@@ -83,6 +116,7 @@ class SpecialDateItemTile extends StatelessWidget {
     required this.isTr,
     required this.loc,
     required this.now,
+    this.onDelete,
   });
 
   @override
@@ -201,6 +235,14 @@ class SpecialDateItemTile extends StatelessWidget {
               ],
             ),
           ),
+          if (onDelete != null)
+            IconButton(
+              icon: const Icon(Icons.delete_outline_rounded, size: 20),
+              color:
+                  isDark ? AppColors.darkTextMuted : AppColors.lightTextMuted,
+              tooltip: loc.t('deleteAction'),
+              onPressed: onDelete,
+            ),
         ],
       ),
     );

@@ -234,6 +234,9 @@ class AppLocalizations {
       'dateOnce': 'Happens once',
       'dateStartCountdown': 'Start countdown ⏳',
       'datePast': 'past',
+      // No special dates
+      'datesEmpty':
+          'No special dates yet. Add the next day you are looking forward to 💛',
     },
 
     // ==========================================
@@ -439,6 +442,9 @@ class AppLocalizations {
       'dateOnce': 'Bir kez olur',
       'dateStartCountdown': 'Geri sayımı başlat ⏳',
       'datePast': 'geçti',
+      // No special dates
+      'datesEmpty':
+          'Henüz özel gün yok. Heyecanla beklediğiniz bir sonraki günü ekleyin 💛',
     },
 
     // ==========================================
@@ -629,6 +635,8 @@ class AppLocalizations {
       'dateOnce': 'يحدث مرة واحدة',
       'dateStartCountdown': 'ابدأ العد التنازلي ⏳',
       'datePast': 'مضى',
+      // No special dates
+      'datesEmpty': 'لا توجد أيام مميزة بعد. أضيفا اليوم الذي تتطلعان إليه 💛',
     },
 
     // ==========================================
@@ -825,6 +833,9 @@ class AppLocalizations {
       'dateOnce': 'فقط یک بار',
       'dateStartCountdown': 'شروع شمارش معکوس ⏳',
       'datePast': 'گذشت',
+      // No special dates
+      'datesEmpty':
+          'هنوز روز ویژه‌ای ندارید. روزی را که چشم‌به‌راهش هستید اضافه کنید 💛',
     },
 
     // ==========================================
@@ -1026,6 +1037,9 @@ class AppLocalizations {
       'dateOnce': 'Findet einmal statt',
       'dateStartCountdown': 'Countdown starten ⏳',
       'datePast': 'vorbei',
+      // No special dates
+      'datesEmpty':
+          'Noch keine besonderen Tage. Fügt den nächsten Tag hinzu, auf den ihr euch freut 💛',
     },
 
     // ==========================================
@@ -1223,6 +1237,9 @@ class AppLocalizations {
       'dateOnce': 'Ocurre una vez',
       'dateStartCountdown': 'Empezar la cuenta atrás ⏳',
       'datePast': 'pasado',
+      // No special dates
+      'datesEmpty':
+          'Aún no hay fechas especiales. Añadid el próximo día que os hace ilusión 💛',
     },
 
     // ==========================================
@@ -1422,6 +1439,9 @@ class AppLocalizations {
       'dateOnce': 'N\'a lieu qu\'une fois',
       'dateStartCountdown': 'Lancer le compte à rebours ⏳',
       'datePast': 'passé',
+      // No special dates
+      'datesEmpty':
+          'Pas encore de date spéciale. Ajoutez le prochain jour que vous attendez 💛',
     },
 
     // ==========================================
@@ -1619,6 +1639,9 @@ class AppLocalizations {
       'dateOnce': 'Accade una volta',
       'dateStartCountdown': 'Avvia il conto alla rovescia ⏳',
       'datePast': 'passato',
+      // No special dates
+      'datesEmpty':
+          'Ancora nessuna data speciale. Aggiungete il prossimo giorno che aspettate 💛',
     },
   };
 

@@ -97,6 +97,25 @@ void main() {
     );
   });
 
+  test('a deleted special date is gone for both partners', () async {
+    await sync.saveSpecialDate(
+      'couple_1',
+      SpecialDateModel(
+        id: 'sd_9',
+        titleEn: 'Lisbon',
+        titleTr: 'Lizbon',
+        date: DateTime(2027, 2, 1),
+        category: SpecialDateCategory.trip.key,
+        icon: SpecialDateCategory.trip.icon,
+      ),
+    );
+    await sync.deleteSpecialDate('couple_1', 'sd_9');
+    expect(
+      (await db.doc('couples/couple_1/specialDates/sd_9').get()).exists,
+      isFalse,
+    );
+  });
+
   test('a deleted journal entry is gone for both partners', () async {
     await sync.saveJournalEntry(
       'couple_1',

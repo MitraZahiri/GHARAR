@@ -84,4 +84,21 @@ void main() {
     expect(find.text('-3'), findsNothing);
     expect(provider.specialDates.last.titleEn, 'Old trip');
   });
+
+  testWidgets('deleting every date leaves a hint and stays deleted', (
+    tester,
+  ) async {
+    await pump(tester);
+    while (provider.specialDates.isNotEmpty) {
+      await tester.tap(find.byIcon(Icons.delete_outline_rounded).first);
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('confirm-delete')));
+      await tester.pumpAndSettle();
+    }
+
+    expect(find.textContaining('No special dates yet'), findsOneWidget);
+    // The starter examples must not return on the next launch.
+    final reopened = AppStateProvider(storage, clock: () => now);
+    expect(reopened.specialDates, isEmpty);
+  });
 }

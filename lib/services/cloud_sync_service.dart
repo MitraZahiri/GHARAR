@@ -140,6 +140,9 @@ class CloudSyncService {
   Future<void> saveSpecialDate(String coupleId, SpecialDateModel date) =>
       _saveChild(coupleId, 'specialDates', date.id, date.toJson());
 
+  Future<void> deleteSpecialDate(String coupleId, String dateId) =>
+      _deleteChild(coupleId, 'specialDates', dateId);
+
   /// Saves [couple] and publishes its invite code so a partner can join.
   Future<void> registerInvite(CoupleModel couple) async {
     final uid = _uid;

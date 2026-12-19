@@ -1449,6 +1449,16 @@ class AppStateProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Deletes a special date for both partners.
+  void deleteSpecialDate(String dateId) {
+    final remaining = _specialDates.where((d) => d.id != dateId).toList();
+    if (remaining.length == _specialDates.length) return;
+    _specialDates = remaining;
+    _storage.saveSpecialDates(_specialDates);
+    _cloudCoupleWrite((cloud, id) => cloud.deleteSpecialDate(id, dateId));
+    notifyListeners();
+  }
+
   // AI Noor Companion
   Future<void> sendAIMessage(String prompt) async {
     if (prompt.trim().isEmpty) return;
