@@ -301,6 +301,14 @@ class AppStateProvider extends ChangeNotifier {
     );
   }
 
+  /// Sets the day the couple got together. Returns false for a future day.
+  bool setAnniversaryDate(DateTime date) {
+    final day = DateUtils.dateOnly(date);
+    if (day.isAfter(_clock())) return false;
+    _updateCouple((c) => c.copyWith(anniversaryDate: day));
+    return true;
+  }
+
   void setPartnerUtcOffset(int minutes) {
     _updateCouple((c) => c.copyWith(partnerUtcOffsetMinutes: minutes));
   }

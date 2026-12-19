@@ -198,6 +198,9 @@ class AppLocalizations {
           'Blooming! Days in a row you have nurtured your bond: {days} 🔥',
       'streakRestart':
           'A new streak starts today. Answer a question together 🌱',
+      // Together since
+      'togetherSince': 'Together since {date}',
+      'togetherSinceEdit': 'Change the day you got together',
     },
 
     // ==========================================
@@ -367,6 +370,9 @@ class AppLocalizations {
           'Harika! {days} gündür her gün sevginizi besliyorsunuz. 🔥',
       'streakRestart':
           'Yeni bir seri bugün başlıyor. Bir soruyu birlikte yanıtlayın 🌱',
+      // Together since
+      'togetherSince': 'Birlikteliğimizin başlangıcı: {date}',
+      'togetherSinceEdit': 'Birlikte olmaya başladığınız günü değiştir',
     },
 
     // ==========================================
@@ -522,6 +528,9 @@ class AppLocalizations {
       'streakActive':
           'رائع! عدد الأيام المتتالية التي رعيتما فيها حبكما: {days} 🔥',
       'streakRestart': 'سلسلة جديدة تبدأ اليوم. أجيبا عن سؤال معًا 🌱',
+      // Together since
+      'togetherSince': 'معًا منذ {date}',
+      'togetherSinceEdit': 'تغيير يوم بداية علاقتكما',
     },
 
     // ==========================================
@@ -682,6 +691,9 @@ class AppLocalizations {
       'streakActive':
           'عالی! {days} روز پیاپی است که به عشقتان رسیدگی می‌کنید. 🔥',
       'streakRestart': 'امروز شروعی تازه است. با هم به یک پرسش پاسخ دهید 🌱',
+      // Together since
+      'togetherSince': 'با هم از {date}',
+      'togetherSinceEdit': 'تغییر روز آغاز رابطه',
     },
 
     // ==========================================
@@ -847,6 +859,9 @@ class AppLocalizations {
           'Wunderbar! Tage in Folge, an denen ihr eure Liebe gepflegt habt: {days} 🔥',
       'streakRestart':
           'Heute beginnt eine neue Serie. Beantwortet gemeinsam eine Frage 🌱',
+      // Together since
+      'togetherSince': 'Zusammen seit {date}',
+      'togetherSinceEdit': 'Tag eures Zusammenkommens ändern',
     },
 
     // ==========================================
@@ -1008,6 +1023,9 @@ class AppLocalizations {
           '¡Maravilloso! Días seguidos cuidando vuestro amor: {days} 🔥',
       'streakRestart':
           'Hoy empieza una nueva racha. Responded juntos a una pregunta 🌱',
+      // Together since
+      'togetherSince': 'Juntos desde: {date}',
+      'togetherSinceEdit': 'Cambiar el día en que empezasteis',
     },
 
     // ==========================================
@@ -1171,6 +1189,9 @@ class AppLocalizations {
           'Magnifique ! Jours d\'affilée à nourrir votre amour : {days} 🔥',
       'streakRestart':
           'Une nouvelle série commence aujourd\'hui. Répondez ensemble à une question 🌱',
+      // Together since
+      'togetherSince': 'Ensemble depuis : {date}',
+      'togetherSinceEdit': 'Modifier le jour de votre rencontre amoureuse',
     },
 
     // ==========================================
@@ -1332,6 +1353,9 @@ class AppLocalizations {
           'Splendido! Giorni di fila in cui avete curato il vostro amore: {days} 🔥',
       'streakRestart':
           'Oggi inizia una nuova serie. Rispondete insieme a una domanda 🌱',
+      // Together since
+      'togetherSince': 'Insieme dal {date}',
+      'togetherSinceEdit': 'Cambia il giorno in cui vi siete messi insieme',
     },
   };
 

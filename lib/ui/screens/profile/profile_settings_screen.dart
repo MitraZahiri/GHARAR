@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 import '../../../core/localization/app_language.dart';
 import '../../../core/localization/app_localizations.dart';
@@ -12,6 +11,7 @@ import '../../../providers/app_state_provider.dart';
 import '../../widgets/glass_card.dart';
 import '../../widgets/soul_connection_art.dart';
 import '../../widgets/theme_mode_card.dart';
+import '../../widgets/together_since_button.dart';
 import '../../widgets/unlink_partner_button.dart';
 import 'subscription_screen.dart';
 
@@ -131,13 +131,7 @@ class ProfileSettingsScreen extends StatelessWidget {
                     ],
                   ),
                   const SizedBox(height: 4),
-                  if (couple != null)
-                    Text(
-                      isTr
-                          ? 'Yıldönümümüz: ${DateFormat('d MMMM yyyy').format(couple.anniversaryDate)}'
-                          : 'Together since ${DateFormat('MMMM d, yyyy').format(couple.anniversaryDate)}',
-                      style: AppTextStyles.bodySmall(isDark: isDark),
-                    ),
+                  const TogetherSinceButton(),
 
                   const SizedBox(height: 16),
 
