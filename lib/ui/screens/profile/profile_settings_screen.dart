@@ -8,6 +8,7 @@ import '../../../core/theme/app_text_styles.dart';
 import '../../../models/couple_model.dart';
 import '../../../models/user_model.dart';
 import '../../../providers/app_state_provider.dart';
+import '../../widgets/days_together_card.dart';
 import '../../widgets/glass_card.dart';
 import '../../widgets/soul_connection_art.dart';
 import '../../widgets/theme_mode_card.dart';
@@ -197,6 +198,10 @@ class ProfileSettingsScreen extends StatelessWidget {
                 ],
               ),
             ),
+
+            const SizedBox(height: 20),
+
+            const DaysTogetherCard(),
 
             const SizedBox(height: 20),
 

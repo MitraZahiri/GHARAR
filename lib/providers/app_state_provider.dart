@@ -20,6 +20,7 @@ import '../core/localization/app_localizations.dart';
 import '../core/utils/connection_streak.dart';
 import '../core/utils/daily_question.dart';
 import '../core/utils/person_name.dart';
+import '../core/utils/relationship_milestone.dart';
 import '../services/home_widget_service.dart';
 import '../services/note_media_service.dart';
 import '../services/storage_service.dart';
@@ -299,6 +300,17 @@ class AppStateProvider extends ChangeNotifier {
               ? c.copyWith(clearNextMeetingDate: true)
               : c.copyWith(nextMeetingDate: date),
     );
+  }
+
+  /// Full days since the couple got together, or null without a couple.
+  int? get daysTogether {
+    final since = _couple?.anniversaryDate;
+    return since == null ? null : calendarDaysBetween(since, _clock());
+  }
+
+  RelationshipMilestone? get upcomingMilestone {
+    final since = _couple?.anniversaryDate;
+    return since == null ? null : nextMilestone(since, _clock());
   }
 
   /// Sets the day the couple got together. Returns false for a future day.

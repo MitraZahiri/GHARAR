@@ -201,6 +201,12 @@ class AppLocalizations {
       // Together since
       'togetherSince': 'Together since {date}',
       'togetherSinceEdit': 'Change the day you got together',
+      // Days together
+      'daysTogetherLabel': 'days together',
+      'milestoneDays': 'Day {n}',
+      'milestoneYears': 'Year {n}',
+      'milestoneNext': 'Next: {milestone} • days left: {days}',
+      'milestoneToday': 'Today: {milestone}! Celebrate each other 💛',
     },
 
     // ==========================================
@@ -373,6 +379,12 @@ class AppLocalizations {
       // Together since
       'togetherSince': 'Birlikteliğimizin başlangıcı: {date}',
       'togetherSinceEdit': 'Birlikte olmaya başladığınız günü değiştir',
+      // Days together
+      'daysTogetherLabel': 'gündür birlikte',
+      'milestoneDays': '{n}. gün',
+      'milestoneYears': '{n}. yıl',
+      'milestoneNext': 'Sıradaki: {milestone} • {days} gün kaldı',
+      'milestoneToday': 'Bugün {milestone}! Birbirinizi kutlayın 💛',
     },
 
     // ==========================================
@@ -531,6 +543,12 @@ class AppLocalizations {
       // Together since
       'togetherSince': 'معًا منذ {date}',
       'togetherSinceEdit': 'تغيير يوم بداية علاقتكما',
+      // Days together
+      'daysTogetherLabel': 'يومًا معًا',
+      'milestoneDays': 'اليوم {n}',
+      'milestoneYears': 'السنة {n}',
+      'milestoneNext': 'التالي: {milestone} • الأيام المتبقية: {days}',
+      'milestoneToday': 'اليوم مناسبتكما: {milestone}! احتفلا ببعضكما 💛',
     },
 
     // ==========================================
@@ -694,6 +712,12 @@ class AppLocalizations {
       // Together since
       'togetherSince': 'با هم از {date}',
       'togetherSinceEdit': 'تغییر روز آغاز رابطه',
+      // Days together
+      'daysTogetherLabel': 'روز با هم',
+      'milestoneDays': 'روز {n}',
+      'milestoneYears': 'سال {n}',
+      'milestoneNext': 'بعدی: {milestone} • {days} روز مانده',
+      'milestoneToday': 'امروز: {milestone}! با هم جشن بگیرید 💛',
     },
 
     // ==========================================
@@ -862,6 +886,12 @@ class AppLocalizations {
       // Together since
       'togetherSince': 'Zusammen seit {date}',
       'togetherSinceEdit': 'Tag eures Zusammenkommens ändern',
+      // Days together
+      'daysTogetherLabel': 'Tage zusammen',
+      'milestoneDays': 'Tag {n}',
+      'milestoneYears': 'Jahr {n}',
+      'milestoneNext': 'Als Nächstes: {milestone} • Tage übrig: {days}',
+      'milestoneToday': 'Heute: {milestone}! Feiert einander 💛',
     },
 
     // ==========================================
@@ -1026,6 +1056,12 @@ class AppLocalizations {
       // Together since
       'togetherSince': 'Juntos desde: {date}',
       'togetherSinceEdit': 'Cambiar el día en que empezasteis',
+      // Days together
+      'daysTogetherLabel': 'días juntos',
+      'milestoneDays': 'Día {n}',
+      'milestoneYears': 'Año {n}',
+      'milestoneNext': 'Próximo: {milestone} • días restantes: {days}',
+      'milestoneToday': '¡Hoy: {milestone}! Celebraos 💛',
     },
 
     // ==========================================
@@ -1192,6 +1228,12 @@ class AppLocalizations {
       // Together since
       'togetherSince': 'Ensemble depuis : {date}',
       'togetherSinceEdit': 'Modifier le jour de votre rencontre amoureuse',
+      // Days together
+      'daysTogetherLabel': 'jours ensemble',
+      'milestoneDays': 'Jour {n}',
+      'milestoneYears': 'Année {n}',
+      'milestoneNext': 'À venir : {milestone} • jours restants : {days}',
+      'milestoneToday': 'Aujourd\'hui : {milestone} ! Fêtez votre amour 💛',
     },
 
     // ==========================================
@@ -1356,6 +1398,12 @@ class AppLocalizations {
       // Together since
       'togetherSince': 'Insieme dal {date}',
       'togetherSinceEdit': 'Cambia il giorno in cui vi siete messi insieme',
+      // Days together
+      'daysTogetherLabel': 'giorni insieme',
+      'milestoneDays': 'Giorno {n}',
+      'milestoneYears': 'Anno {n}',
+      'milestoneNext': 'Prossimo: {milestone} • giorni mancanti: {days}',
+      'milestoneToday': 'Oggi: {milestone}! Festeggiatevi 💛',
     },
   };
 
