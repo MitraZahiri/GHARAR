@@ -222,6 +222,18 @@ class AppLocalizations {
       'flashbackYears': '{n} years ago',
       'flashbackMonthOne': '1 month ago',
       'flashbackMonths': '{n} months ago',
+      // Special dates
+      'dateAddTitle': 'Add a special date',
+      'dateNameLabel': 'What are you counting down to?',
+      'dateAnniversary': 'Anniversary',
+      'dateBirthday': 'Birthday',
+      'dateTrip': 'Trip',
+      'dateNight': 'Date night',
+      'dateMilestone': 'Milestone',
+      'dateRepeats': 'Comes back every year',
+      'dateOnce': 'Happens once',
+      'dateStartCountdown': 'Start countdown ⏳',
+      'datePast': 'past',
     },
 
     // ==========================================
@@ -415,6 +427,18 @@ class AppLocalizations {
       'flashbackYears': '{n} yıl önce',
       'flashbackMonthOne': '1 ay önce',
       'flashbackMonths': '{n} ay önce',
+      // Special dates
+      'dateAddTitle': 'Özel gün ekle',
+      'dateNameLabel': 'Hangi günü bekliyorsunuz?',
+      'dateAnniversary': 'Yıldönümü',
+      'dateBirthday': 'Doğum günü',
+      'dateTrip': 'Seyahat',
+      'dateNight': 'Randevu',
+      'dateMilestone': 'Dönüm noktası',
+      'dateRepeats': 'Her yıl tekrarlanır',
+      'dateOnce': 'Bir kez olur',
+      'dateStartCountdown': 'Geri sayımı başlat ⏳',
+      'datePast': 'geçti',
     },
 
     // ==========================================
@@ -593,6 +617,18 @@ class AppLocalizations {
       'flashbackYears': 'عدد السنوات الماضية: {n}',
       'flashbackMonthOne': 'قبل شهر',
       'flashbackMonths': 'قبل {n} أشهر',
+      // Special dates
+      'dateAddTitle': 'إضافة يوم مميز',
+      'dateNameLabel': 'ما اليوم الذي تنتظرانه؟',
+      'dateAnniversary': 'ذكرى سنوية',
+      'dateBirthday': 'عيد ميلاد',
+      'dateTrip': 'رحلة',
+      'dateNight': 'موعد غرامي',
+      'dateMilestone': 'محطة مهمة',
+      'dateRepeats': 'يتكرر كل عام',
+      'dateOnce': 'يحدث مرة واحدة',
+      'dateStartCountdown': 'ابدأ العد التنازلي ⏳',
+      'datePast': 'مضى',
     },
 
     // ==========================================
@@ -777,6 +813,18 @@ class AppLocalizations {
       'flashbackYears': '{n} سال پیش',
       'flashbackMonthOne': 'یک ماه پیش',
       'flashbackMonths': '{n} ماه پیش',
+      // Special dates
+      'dateAddTitle': 'افزودن روز ویژه',
+      'dateNameLabel': 'منتظر چه روزی هستید؟',
+      'dateAnniversary': 'سالگرد',
+      'dateBirthday': 'تولد',
+      'dateTrip': 'سفر',
+      'dateNight': 'قرار عاشقانه',
+      'dateMilestone': 'نقطه‌ی عطف',
+      'dateRepeats': 'هر سال تکرار می‌شود',
+      'dateOnce': 'فقط یک بار',
+      'dateStartCountdown': 'شروع شمارش معکوس ⏳',
+      'datePast': 'گذشت',
     },
 
     // ==========================================
@@ -966,6 +1014,18 @@ class AppLocalizations {
       'flashbackYears': 'vor {n} Jahren',
       'flashbackMonthOne': 'vor 1 Monat',
       'flashbackMonths': 'vor {n} Monaten',
+      // Special dates
+      'dateAddTitle': 'Besonderen Tag hinzufügen',
+      'dateNameLabel': 'Worauf freut ihr euch?',
+      'dateAnniversary': 'Jahrestag',
+      'dateBirthday': 'Geburtstag',
+      'dateTrip': 'Reise',
+      'dateNight': 'Date',
+      'dateMilestone': 'Meilenstein',
+      'dateRepeats': 'Kehrt jedes Jahr wieder',
+      'dateOnce': 'Findet einmal statt',
+      'dateStartCountdown': 'Countdown starten ⏳',
+      'datePast': 'vorbei',
     },
 
     // ==========================================
@@ -1151,6 +1211,18 @@ class AppLocalizations {
       'flashbackYears': 'hace {n} años',
       'flashbackMonthOne': 'hace 1 mes',
       'flashbackMonths': 'hace {n} meses',
+      // Special dates
+      'dateAddTitle': 'Añadir una fecha especial',
+      'dateNameLabel': '¿Qué día estáis esperando?',
+      'dateAnniversary': 'Aniversario',
+      'dateBirthday': 'Cumpleaños',
+      'dateTrip': 'Viaje',
+      'dateNight': 'Cita',
+      'dateMilestone': 'Momento clave',
+      'dateRepeats': 'Se repite cada año',
+      'dateOnce': 'Ocurre una vez',
+      'dateStartCountdown': 'Empezar la cuenta atrás ⏳',
+      'datePast': 'pasado',
     },
 
     // ==========================================
@@ -1338,6 +1410,18 @@ class AppLocalizations {
       'flashbackYears': 'il y a {n} ans',
       'flashbackMonthOne': 'il y a 1 mois',
       'flashbackMonths': 'il y a {n} mois',
+      // Special dates
+      'dateAddTitle': 'Ajouter une date spéciale',
+      'dateNameLabel': 'Quel jour attendez-vous ?',
+      'dateAnniversary': 'Anniversaire de couple',
+      'dateBirthday': 'Anniversaire',
+      'dateTrip': 'Voyage',
+      'dateNight': 'Rendez-vous',
+      'dateMilestone': 'Étape',
+      'dateRepeats': 'Revient chaque année',
+      'dateOnce': 'N\'a lieu qu\'une fois',
+      'dateStartCountdown': 'Lancer le compte à rebours ⏳',
+      'datePast': 'passé',
     },
 
     // ==========================================
@@ -1523,6 +1607,18 @@ class AppLocalizations {
       'flashbackYears': '{n} anni fa',
       'flashbackMonthOne': '1 mese fa',
       'flashbackMonths': '{n} mesi fa',
+      // Special dates
+      'dateAddTitle': 'Aggiungi una data speciale',
+      'dateNameLabel': 'Quale giorno aspettate?',
+      'dateAnniversary': 'Anniversario',
+      'dateBirthday': 'Compleanno',
+      'dateTrip': 'Viaggio',
+      'dateNight': 'Appuntamento',
+      'dateMilestone': 'Traguardo',
+      'dateRepeats': 'Si ripete ogni anno',
+      'dateOnce': 'Accade una volta',
+      'dateStartCountdown': 'Avvia il conto alla rovescia ⏳',
+      'datePast': 'passato',
     },
   };
 

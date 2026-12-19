@@ -561,12 +561,12 @@ class AppStateProvider extends ChangeNotifier {
     final seedIds =
         SeedDataService.defaultSpecialDates.map((d) => d.id).toSet();
     final remoteIds = remote.map((d) => d.id).toSet();
-    _specialDates = [
+    _specialDates = SpecialDateModel.sortedByUpcoming([
       ..._specialDates.where(
         (d) => seedIds.contains(d.id) && !remoteIds.contains(d.id),
       ),
       ...remote,
-    ]..sort((a, b) => a.daysUntil.compareTo(b.daysUntil));
+    ], _clock());
     _storage.saveSpecialDates(_specialDates);
     notifyListeners();
   }
@@ -1440,8 +1440,10 @@ class AppStateProvider extends ChangeNotifier {
       notes: notes,
     );
 
-    _specialDates = [..._specialDates, newDate]
-      ..sort((a, b) => a.daysUntil.compareTo(b.daysUntil));
+    _specialDates = SpecialDateModel.sortedByUpcoming([
+      ..._specialDates,
+      newDate,
+    ], _clock());
     _storage.saveSpecialDates(_specialDates);
     _cloudCoupleWrite((cloud, id) => cloud.saveSpecialDate(id, newDate));
     notifyListeners();
