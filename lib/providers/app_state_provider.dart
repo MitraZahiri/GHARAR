@@ -469,8 +469,10 @@ class AppStateProvider extends ChangeNotifier {
 
   /// Unique even when two phones set up a couple in the same millisecond;
   /// a shared id would make both write to one cloud couple.
-  static String _newCoupleId() =>
-      'couple_${DateTime.now().millisecondsSinceEpoch}_'
+  static String _newCoupleId() => _newId('couple');
+
+  static String _newId(String prefix) =>
+      '${prefix}_${DateTime.now().millisecondsSinceEpoch}_'
       '${Random.secure().nextInt(1 << 32).toRadixString(36)}';
 
   void _setPairedOnline(bool value) {
@@ -1388,7 +1390,7 @@ class AppStateProvider extends ChangeNotifier {
     List<String> tags = const [],
   }) {
     final newEntry = JournalEntryModel(
-      id: 'journal_${DateTime.now().millisecondsSinceEpoch}',
+      id: _newId('journal'),
       title: title.trim(),
       notes: notes.trim(),
       authorId: activePartner.id,
@@ -1406,6 +1408,16 @@ class AppStateProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Deletes a memory for both partners.
+  void deleteJournalEntry(String entryId) {
+    final remaining = _journalEntries.where((e) => e.id != entryId).toList();
+    if (remaining.length == _journalEntries.length) return;
+    _journalEntries = remaining;
+    _storage.saveJournal(_journalEntries);
+    _cloudCoupleWrite((cloud, id) => cloud.deleteJournalEntry(id, entryId));
+    notifyListeners();
+  }
+
   // Special Dates
   void addSpecialDate({
     required String titleEn,
@@ -1416,7 +1428,7 @@ class AppStateProvider extends ChangeNotifier {
     String notes = '',
   }) {
     final newDate = SpecialDateModel(
-      id: 'sd_${DateTime.now().millisecondsSinceEpoch}',
+      id: _newId('sd'),
       titleEn: titleEn,
       titleTr: titleTr,
       date: date,

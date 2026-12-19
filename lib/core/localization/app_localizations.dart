@@ -207,6 +207,11 @@ class AppLocalizations {
       'milestoneYears': 'Year {n}',
       'milestoneNext': 'Next: {milestone} • days left: {days}',
       'milestoneToday': 'Today: {milestone}! Celebrate each other 💛',
+      // Deleting
+      'deleteTitle': 'Delete?',
+      'deleteConfirm':
+          '“{item}” will be deleted for both of you. This can\'t be undone.',
+      'deleteAction': 'Delete',
     },
 
     // ==========================================
@@ -385,6 +390,11 @@ class AppLocalizations {
       'milestoneYears': '{n}. yıl',
       'milestoneNext': 'Sıradaki: {milestone} • {days} gün kaldı',
       'milestoneToday': 'Bugün {milestone}! Birbirinizi kutlayın 💛',
+      // Deleting
+      'deleteTitle': 'Silinsin mi?',
+      'deleteConfirm':
+          '“{item}” ikiniz için de silinecek. Bu işlem geri alınamaz.',
+      'deleteAction': 'Sil',
     },
 
     // ==========================================
@@ -549,6 +559,10 @@ class AppLocalizations {
       'milestoneYears': 'السنة {n}',
       'milestoneNext': 'التالي: {milestone} • الأيام المتبقية: {days}',
       'milestoneToday': 'اليوم مناسبتكما: {milestone}! احتفلا ببعضكما 💛',
+      // Deleting
+      'deleteTitle': 'حذف؟',
+      'deleteConfirm': 'سيُحذف «{item}» لديكما معًا، ولا يمكن التراجع عن ذلك.',
+      'deleteAction': 'حذف',
     },
 
     // ==========================================
@@ -718,6 +732,11 @@ class AppLocalizations {
       'milestoneYears': 'سال {n}',
       'milestoneNext': 'بعدی: {milestone} • {days} روز مانده',
       'milestoneToday': 'امروز: {milestone}! با هم جشن بگیرید 💛',
+      // Deleting
+      'deleteTitle': 'حذف شود؟',
+      'deleteConfirm':
+          '«{item}» برای هر دوی شما حذف می‌شود و قابل بازگشت نیست.',
+      'deleteAction': 'حذف',
     },
 
     // ==========================================
@@ -892,6 +911,11 @@ class AppLocalizations {
       'milestoneYears': 'Jahr {n}',
       'milestoneNext': 'Als Nächstes: {milestone} • Tage übrig: {days}',
       'milestoneToday': 'Heute: {milestone}! Feiert einander 💛',
+      // Deleting
+      'deleteTitle': 'Löschen?',
+      'deleteConfirm':
+          '„{item}“ wird für euch beide gelöscht. Das kann nicht rückgängig gemacht werden.',
+      'deleteAction': 'Löschen',
     },
 
     // ==========================================
@@ -1062,6 +1086,11 @@ class AppLocalizations {
       'milestoneYears': 'Año {n}',
       'milestoneNext': 'Próximo: {milestone} • días restantes: {days}',
       'milestoneToday': '¡Hoy: {milestone}! Celebraos 💛',
+      // Deleting
+      'deleteTitle': '¿Eliminar?',
+      'deleteConfirm':
+          '«{item}» se eliminará para los dos. Esta acción no se puede deshacer.',
+      'deleteAction': 'Eliminar',
     },
 
     // ==========================================
@@ -1234,6 +1263,11 @@ class AppLocalizations {
       'milestoneYears': 'Année {n}',
       'milestoneNext': 'À venir : {milestone} • jours restants : {days}',
       'milestoneToday': 'Aujourd\'hui : {milestone} ! Fêtez votre amour 💛',
+      // Deleting
+      'deleteTitle': 'Supprimer ?',
+      'deleteConfirm':
+          '« {item} » sera supprimé pour vous deux. Cette action est irréversible.',
+      'deleteAction': 'Supprimer',
     },
 
     // ==========================================
@@ -1404,6 +1438,11 @@ class AppLocalizations {
       'milestoneYears': 'Anno {n}',
       'milestoneNext': 'Prossimo: {milestone} • giorni mancanti: {days}',
       'milestoneToday': 'Oggi: {milestone}! Festeggiatevi 💛',
+      // Deleting
+      'deleteTitle': 'Eliminare?',
+      'deleteConfirm':
+          '“{item}” verrà eliminato per entrambi. L\'operazione non può essere annullata.',
+      'deleteAction': 'Elimina',
     },
   };
 

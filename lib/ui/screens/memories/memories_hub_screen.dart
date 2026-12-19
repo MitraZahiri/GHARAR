@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
+import '../../../core/localization/app_localizations.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../../../models/journal_entry_model.dart';
 import '../../../models/milestone_model.dart';
 import '../../../providers/app_state_provider.dart';
+import '../../widgets/confirm_delete_dialog.dart';
 import '../../widgets/glass_card.dart';
 import '../../widgets/romantic_app_bar.dart';
 import 'add_memory_modal.dart';
@@ -179,7 +181,12 @@ class CoupleJournalTabView extends StatelessWidget {
       padding: const EdgeInsets.only(left: 16, right: 16, top: 12, bottom: 80),
       itemCount: list.length,
       itemBuilder: (context, index) {
-        return JournalEntryCard(entry: list[index], isDark: isDark);
+        final entry = list[index];
+        return JournalEntryCard(
+          key: ValueKey(entry.id),
+          entry: entry,
+          isDark: isDark,
+        );
       },
     );
   }
@@ -196,8 +203,22 @@ class JournalEntryCard extends StatelessWidget {
     required this.isDark,
   });
 
+  Future<void> _delete(BuildContext context, AppLocalizations loc) async {
+    final provider = context.read<AppStateProvider>();
+    final confirmed = await confirmDelete(
+      context,
+      loc: loc,
+      itemName: entry.title,
+    );
+    if (confirmed) provider.deleteJournalEntry(entry.id);
+  }
+
   @override
   Widget build(BuildContext context) {
+    final loc = AppLocalizations(
+      context.select<AppStateProvider, Locale>((p) => p.locale),
+    );
+
     return GlassCard(
       margin: const EdgeInsets.only(bottom: 14),
       padding: const EdgeInsets.all(18),
@@ -224,6 +245,13 @@ class JournalEntryCard extends StatelessWidget {
                     ),
                   ],
                 ),
+              ),
+              IconButton(
+                icon: const Icon(Icons.delete_outline_rounded, size: 20),
+                color:
+                    isDark ? AppColors.darkTextMuted : AppColors.lightTextMuted,
+                tooltip: loc.t('deleteAction'),
+                onPressed: () => _delete(context, loc),
               ),
             ],
           ),

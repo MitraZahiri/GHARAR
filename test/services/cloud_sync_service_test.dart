@@ -97,6 +97,25 @@ void main() {
     );
   });
 
+  test('a deleted journal entry is gone for both partners', () async {
+    await sync.saveJournalEntry(
+      'couple_1',
+      JournalEntryModel(
+        id: 'journal_1',
+        title: 'Autumn walk',
+        notes: '',
+        authorId: 'uid_kerem',
+        authorName: 'Kerem',
+        date: DateTime(2026, 10, 20),
+      ),
+    );
+    await sync.deleteJournalEntry('couple_1', 'journal_1');
+    expect(
+      (await db.doc('couples/couple_1/journal/journal_1').get()).exists,
+      isFalse,
+    );
+  });
+
   test('saves answers, journal entries, special dates and moods', () async {
     await sync.saveAnswer(
       'couple_1',

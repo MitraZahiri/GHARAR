@@ -125,18 +125,17 @@ class CloudSyncService {
     return _saveChild(coupleId, 'loveNotes', note.id, json);
   }
 
-  Future<void> deleteLoveNote(String coupleId, String noteId) async {
-    if (!isActive) return;
-    await _write(
-      () => _couple(coupleId).collection('loveNotes').doc(noteId).delete(),
-    );
-  }
+  Future<void> deleteLoveNote(String coupleId, String noteId) =>
+      _deleteChild(coupleId, 'loveNotes', noteId);
 
   Future<void> saveAnswer(String coupleId, AnswerModel answer) =>
       _saveChild(coupleId, 'answers', answer.id, answer.toJson());
 
   Future<void> saveJournalEntry(String coupleId, JournalEntryModel entry) =>
       _saveChild(coupleId, 'journal', entry.id, entry.toJson());
+
+  Future<void> deleteJournalEntry(String coupleId, String entryId) =>
+      _deleteChild(coupleId, 'journal', entryId);
 
   Future<void> saveSpecialDate(String coupleId, SpecialDateModel date) =>
       _saveChild(coupleId, 'specialDates', date.id, date.toJson());
@@ -288,6 +287,17 @@ class CloudSyncService {
     if (!isActive) return;
     await _write(
       () => _couple(coupleId).collection(collection).doc(id).set(json),
+    );
+  }
+
+  Future<void> _deleteChild(
+    String coupleId,
+    String collection,
+    String id,
+  ) async {
+    if (!isActive) return;
+    await _write(
+      () => _couple(coupleId).collection(collection).doc(id).delete(),
     );
   }
 
