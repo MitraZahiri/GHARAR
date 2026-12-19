@@ -11,13 +11,18 @@ import '../models/challenge_model.dart';
 import '../models/shared_interest_model.dart';
 import '../models/journal_entry_model.dart';
 import '../models/milestone_model.dart';
+import '../models/relationship_stats.dart';
 import '../models/special_date_model.dart';
 import '../models/ai_message_model.dart';
 import '../models/love_note_model.dart';
 import '../models/love_language.dart';
 import '../core/localization/app_language.dart';
 import '../core/localization/app_localizations.dart';
+import '../core/utils/connection_streak.dart';
+import '../core/utils/daily_question.dart';
+import '../core/utils/on_this_day.dart';
 import '../core/utils/person_name.dart';
+import '../core/utils/relationship_milestone.dart';
 import '../services/home_widget_service.dart';
 import '../services/note_media_service.dart';
 import '../services/storage_service.dart';
@@ -62,7 +67,9 @@ class AppStateProvider extends ChangeNotifier {
   String? _cloudSyncError;
 
   List<QuestionModel> _questions = [];
-  int _currentQuestionIndex = 0;
+  // A question drawn by hand replaces the daily one until the day ends.
+  int? _pickedQuestionIndex;
+  DateTime? _pickedQuestionAt;
   Map<String, List<AnswerModel>> _answersMap = {};
 
   List<ActivityModel> _activities = [];
@@ -75,6 +82,7 @@ class AppStateProvider extends ChangeNotifier {
 
   Map<String, String> _partnerMoods = {};
   Map<String, String> _loveLanguages = {};
+  Set<String> _favoriteQuestions = {};
   DateTime? _lastNudgeTime;
   String? _lastNudgeSenderId;
   String? _lastNudgeMessage;
@@ -151,17 +159,34 @@ class AppStateProvider extends ChangeNotifier {
   }
 
   List<QuestionModel> get questions => _questions;
-  int get currentQuestionIndex => _currentQuestionIndex;
+  int get currentQuestionIndex {
+    final picked = _pickedQuestionIndex;
+    final pickedAt = _pickedQuestionAt;
+    final now = _clock();
+    if (picked != null &&
+        pickedAt != null &&
+        DateUtils.isSameDay(pickedAt, now)) {
+      return picked;
+    }
+    return questionIndexForDay(now, _questions.length);
+  }
+
   QuestionModel? get currentQuestion =>
       _questions.isNotEmpty
-          ? _questions[_currentQuestionIndex % _questions.length]
+          ? _questions[currentQuestionIndex % _questions.length]
           : null;
+
+  Set<String> get favoriteQuestions => _favoriteQuestions;
+  bool isFavoriteQuestion(String questionId) =>
+      _favoriteQuestions.contains(questionId);
 
   Map<String, List<AnswerModel>> get answersMap => _answersMap;
   List<ActivityModel> get activities => _activities;
   List<ChallengeModel> get challenges => _challenges;
   List<SharedInterestModel> get sharedInterests => _sharedInterests;
   List<JournalEntryModel> get journalEntries => _journalEntries;
+  MemoryFlashback? get memoryFlashback =>
+      memoryOnThisDay(_journalEntries, _clock());
   List<MilestoneModel> get milestones => _milestones;
   List<SpecialDateModel> get specialDates => _specialDates;
   List<AIMessageModel> get aiMessages => _aiMessages;
@@ -230,6 +255,17 @@ class AppStateProvider extends ChangeNotifier {
 
   bool get isPartnerLinked => _couple?.isLinked ?? false;
 
+  /// Days in a row with a mutual reveal; zero once a whole day was missed.
+  int get connectionStreak {
+    final couple = _couple;
+    if (couple == null) return 0;
+    return visibleStreak(
+      current: couple.connectionStreak,
+      last: couple.streakLastMaintained,
+      now: _clock(),
+    );
+  }
+
   /// True when signed in with Firebase, so invite codes work across phones.
   bool get canPairOnline => _cloud?.isActive ?? false;
 
@@ -273,6 +309,33 @@ class AppStateProvider extends ChangeNotifier {
               ? c.copyWith(clearNextMeetingDate: true)
               : c.copyWith(nextMeetingDate: date),
     );
+  }
+
+  RelationshipStats get relationshipStats => RelationshipStats(
+    sharedAnswers: _answersMap.keys.where(isBothAnswered).length,
+    memories: _journalEntries.length,
+    loveNotes: _loveNotes.length,
+    dateIdeas: _activities.where((a) => a.isCompleted).length,
+    challenges: _challenges.where((c) => c.isCompleted).length,
+  );
+
+  /// Full days since the couple got together, or null without a couple.
+  int? get daysTogether {
+    final since = _couple?.anniversaryDate;
+    return since == null ? null : calendarDaysBetween(since, _clock());
+  }
+
+  RelationshipMilestone? get upcomingMilestone {
+    final since = _couple?.anniversaryDate;
+    return since == null ? null : nextMilestone(since, _clock());
+  }
+
+  /// Sets the day the couple got together. Returns false for a future day.
+  bool setAnniversaryDate(DateTime date) {
+    final day = DateUtils.dateOnly(date);
+    if (day.isAfter(_clock())) return false;
+    _updateCouple((c) => c.copyWith(anniversaryDate: day));
+    return true;
   }
 
   void setPartnerUtcOffset(int minutes) {
@@ -423,8 +486,10 @@ class AppStateProvider extends ChangeNotifier {
 
   /// Unique even when two phones set up a couple in the same millisecond;
   /// a shared id would make both write to one cloud couple.
-  static String _newCoupleId() =>
-      'couple_${DateTime.now().millisecondsSinceEpoch}_'
+  static String _newCoupleId() => _newId('couple');
+
+  static String _newId(String prefix) =>
+      '${prefix}_${DateTime.now().millisecondsSinceEpoch}_'
       '${Random.secure().nextInt(1 << 32).toRadixString(36)}';
 
   void _setPairedOnline(bool value) {
@@ -510,12 +575,12 @@ class AppStateProvider extends ChangeNotifier {
     final seedIds =
         SeedDataService.defaultSpecialDates.map((d) => d.id).toSet();
     final remoteIds = remote.map((d) => d.id).toSet();
-    _specialDates = [
+    _specialDates = SpecialDateModel.sortedByUpcoming([
       ..._specialDates.where(
         (d) => seedIds.contains(d.id) && !remoteIds.contains(d.id),
       ),
       ...remote,
-    ]..sort((a, b) => a.daysUntil.compareTo(b.daysUntil));
+    ], _clock());
     _storage.saveSpecialDates(_specialDates);
     notifyListeners();
   }
@@ -713,6 +778,7 @@ class AppStateProvider extends ChangeNotifier {
 
     _partnerMoods = _storage.getPartnerMoods();
     _loveLanguages = _storage.getLoveLanguages();
+    _favoriteQuestions = _storage.getFavoriteQuestions();
     _lastNudgeTime = _storage.getLastNudgeTime();
     _lastNudgeSenderId = _storage.getLastNudgeSender();
     _lastNudgeMessage = _storage.getLastNudgeMessage();
@@ -914,7 +980,7 @@ class AppStateProvider extends ChangeNotifier {
   Future<bool> requestPinHomeWidget() => _homeWidgetService.requestPin();
 
   void _addLoveNote(LoveNoteModel note) {
-    _loveNotes.insert(0, note);
+    _loveNotes = [note, ..._loveNotes];
     _storage.saveLoveNotes(_loveNotes);
     if (!note.id.startsWith(_simulatedNotePrefix)) {
       _cloudCoupleWrite((cloud, id) => cloud.saveLoveNote(id, note));
@@ -966,7 +1032,7 @@ class AppStateProvider extends ChangeNotifier {
   Future<void> deleteLoveNote(String noteId) async {
     final note = _loveNotes.where((n) => n.id == noteId).firstOrNull;
     if (note == null) return;
-    _loveNotes.removeWhere((n) => n.id == noteId);
+    _loveNotes = _loveNotes.where((n) => n.id != noteId).toList();
     _storage.saveLoveNotes(_loveNotes);
     _cloudCoupleWrite((cloud, id) => cloud.deleteLoveNote(id, noteId));
     notifyListeners();
@@ -1066,7 +1132,7 @@ class AppStateProvider extends ChangeNotifier {
       inviteCode: CloudSyncService.newInviteCode(),
       anniversaryDate: DateTime.now(),
       connectionStreak: 1,
-      streakLastMaintained: DateTime.now(),
+      streakLastMaintained: _clock(),
       isLinked: false,
     );
     _storage.saveCouple(_couple!);
@@ -1098,28 +1164,46 @@ class AppStateProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Adds a question to this phone's favorites, or takes it off the list.
+  void toggleFavoriteQuestion(String questionId) {
+    _favoriteQuestions =
+        isFavoriteQuestion(questionId)
+            ? _favoriteQuestions.difference({questionId})
+            : {..._favoriteQuestions, questionId};
+    _storage.saveFavoriteQuestions(_favoriteQuestions);
+    notifyListeners();
+  }
+
   // Daily Questions Logic
   void nextQuestion() {
     if (_questions.isEmpty) return;
-    _currentQuestionIndex = (_currentQuestionIndex + 1) % _questions.length;
-    notifyListeners();
+    _pickQuestion((currentQuestionIndex + 1) % _questions.length);
   }
 
   void setQuestionIndex(int index) {
     if (index >= 0 && index < _questions.length) {
-      _currentQuestionIndex = index;
-      notifyListeners();
+      _pickQuestion(index);
     }
   }
 
   void drawRandomQuestion() {
     if (_questions.isEmpty) return;
     final rand = Random();
+    final current = currentQuestionIndex;
     int nextIdx;
     do {
       nextIdx = rand.nextInt(_questions.length);
-    } while (nextIdx == _currentQuestionIndex && _questions.length > 1);
-    _currentQuestionIndex = nextIdx;
+    } while (nextIdx == current && _questions.length > 1);
+    _pickQuestion(nextIdx);
+  }
+
+  /// Called when the app comes back to the front: the daily question, streak
+  /// and countdowns may belong to a new day.
+  void refreshDay() => notifyListeners();
+
+  void _pickQuestion(int index) {
+    _pickedQuestionIndex = index;
+    _pickedQuestionAt = _clock();
     notifyListeners();
   }
 
@@ -1152,6 +1236,7 @@ class AppStateProvider extends ChangeNotifier {
     required String answerText,
     int? selectedOptionIndex,
   }) {
+    final wasRevealed = isBothAnswered(questionId);
     final list = List<AnswerModel>.from(_answersMap[questionId] ?? []);
     // Remove old answer by this partner if exists
     list.removeWhere((a) => a.authorId == activePartner.id);
@@ -1171,13 +1256,8 @@ class AppStateProvider extends ChangeNotifier {
     _storage.saveAnswers(_answersMap);
     _cloudCoupleWrite((cloud, id) => cloud.saveAnswer(id, answer));
 
-    // If both answered, increment connection streak if not done today
-    if (list.length >= 2 && _couple != null) {
-      _couple = _couple!.copyWith(
-        connectionStreak: _couple!.connectionStreak + 1,
-        streakLastMaintained: DateTime.now(),
-      );
-      _storage.saveCouple(_couple!);
+    if (!wasRevealed && isBothAnswered(questionId)) {
+      _maintainStreak();
       _syncCouple();
     }
 
@@ -1224,6 +1304,7 @@ class AppStateProvider extends ChangeNotifier {
         break;
     }
 
+    final wasRevealed = isBothAnswered(questionId);
     final list = List<AnswerModel>.from(_answersMap[questionId] ?? []);
     list.removeWhere((a) => a.authorId == partner.id);
 
@@ -1242,15 +1323,25 @@ class AppStateProvider extends ChangeNotifier {
     _answersMap[questionId] = list;
     _storage.saveAnswers(_answersMap);
 
-    if (list.length >= 2 && _couple != null) {
-      _couple = _couple!.copyWith(
-        connectionStreak: _couple!.connectionStreak + 1,
-        streakLastMaintained: DateTime.now(),
-      );
-      _storage.saveCouple(_couple!);
-    }
+    if (!wasRevealed && isBothAnswered(questionId)) _maintainStreak();
 
     notifyListeners();
+  }
+
+  void _maintainStreak() {
+    final couple = _couple;
+    if (couple == null) return;
+    final now = _clock();
+    final updated = couple.copyWith(
+      connectionStreak: nextStreak(
+        current: couple.connectionStreak,
+        last: couple.streakLastMaintained,
+        now: now,
+      ),
+      streakLastMaintained: now,
+    );
+    _couple = updated;
+    _storage.saveCouple(updated);
   }
 
   void addReactionEmoji(String questionId, String answerId, String emoji) {
@@ -1327,20 +1418,31 @@ class AppStateProvider extends ChangeNotifier {
     List<String> tags = const [],
   }) {
     final newEntry = JournalEntryModel(
-      id: 'journal_${DateTime.now().millisecondsSinceEpoch}',
+      id: _newId('journal'),
       title: title.trim(),
       notes: notes.trim(),
       authorId: activePartner.id,
       authorName: activePartner.name,
-      date: DateTime.now(),
+      date: _clock(),
       moodEmoji: moodEmoji,
       questionSnippet: questionSnippet,
       tags: tags,
     );
 
-    _journalEntries.insert(0, newEntry);
+    // New lists, so context.select sees a change and open screens rebuild.
+    _journalEntries = [newEntry, ..._journalEntries];
     _storage.saveJournal(_journalEntries);
     _cloudCoupleWrite((cloud, id) => cloud.saveJournalEntry(id, newEntry));
+    notifyListeners();
+  }
+
+  /// Deletes a memory for both partners.
+  void deleteJournalEntry(String entryId) {
+    final remaining = _journalEntries.where((e) => e.id != entryId).toList();
+    if (remaining.length == _journalEntries.length) return;
+    _journalEntries = remaining;
+    _storage.saveJournal(_journalEntries);
+    _cloudCoupleWrite((cloud, id) => cloud.deleteJournalEntry(id, entryId));
     notifyListeners();
   }
 
@@ -1354,7 +1456,7 @@ class AppStateProvider extends ChangeNotifier {
     String notes = '',
   }) {
     final newDate = SpecialDateModel(
-      id: 'sd_${DateTime.now().millisecondsSinceEpoch}',
+      id: _newId('sd'),
       titleEn: titleEn,
       titleTr: titleTr,
       date: date,
@@ -1363,10 +1465,22 @@ class AppStateProvider extends ChangeNotifier {
       notes: notes,
     );
 
-    _specialDates.add(newDate);
-    _specialDates.sort((a, b) => a.daysUntil.compareTo(b.daysUntil));
+    _specialDates = SpecialDateModel.sortedByUpcoming([
+      ..._specialDates,
+      newDate,
+    ], _clock());
     _storage.saveSpecialDates(_specialDates);
     _cloudCoupleWrite((cloud, id) => cloud.saveSpecialDate(id, newDate));
+    notifyListeners();
+  }
+
+  /// Deletes a special date for both partners.
+  void deleteSpecialDate(String dateId) {
+    final remaining = _specialDates.where((d) => d.id != dateId).toList();
+    if (remaining.length == _specialDates.length) return;
+    _specialDates = remaining;
+    _storage.saveSpecialDates(_specialDates);
+    _cloudCoupleWrite((cloud, id) => cloud.deleteSpecialDate(id, dateId));
     notifyListeners();
   }
 
@@ -1382,7 +1496,7 @@ class AppStateProvider extends ChangeNotifier {
       timestamp: DateTime.now(),
     );
 
-    _aiMessages.add(userMsg);
+    _aiMessages = [..._aiMessages, userMsg];
     _isGeneratingAI = true;
     notifyListeners();
 
@@ -1391,7 +1505,7 @@ class AppStateProvider extends ChangeNotifier {
         userPrompt: prompt,
         isTurkish: isTurkish,
       );
-      _aiMessages.add(response);
+      _aiMessages = [..._aiMessages, response];
     } finally {
       _isGeneratingAI = false;
       notifyListeners();

@@ -38,11 +38,13 @@ Typography blends **Playfair Display** for poetic, elegant headlines with **Plus
 ## ✨ Key Features
 
 ### 1. 💌 Daily Questions with Mutual-Reveal Privacy
-- Over **100+ thoughtfully crafted questions** across **12 categories**:
+- **24 thoughtfully crafted questions** across **12 categories**:
   - *Love & Affection*, *Emotional Intimacy*, *Childhood & Roots*, *Cherished Memories*, *Communication*, *Future Dreams*, *Core Values*, *Playful Fun*, *Romance & Passion*, *Personal Growth*, *Lifestyle & Rhythm*, and *Midnight Deep Dive*.
 - **3 Intensity Levels**: 🌱 Light & Playful, 🌿 Heartfelt & Meaningful, 🌺 Deep Soul Exploration.
 - **Strict Privacy**: Your partner cannot view your answer until both of you have submitted! Once both submit, a celebratory confetti reveal unlocks side-by-side answers, love reactions, and guided reflection prompts.
 - **Skip Questions Without Guilt**: Draw another question anytime without penalties.
+- **One Question a Day, Together**: Both phones show the same question of the day, even offline.
+- **Favorites**: Keep the questions you want to come back to and filter the vault by them.
 
 ### 2. 🎯 "How Well Do You Know Each Other?" Game
 - Playful prediction quizzes testing how well you know your partner's dream Sunday, comfort food cravings, travel bucket lists, and secret wishes.
@@ -53,7 +55,7 @@ Typography blends **Playfair Display** for poetic, elegant headlines with **Plus
 - **"Discover Something New About Us"**: Intelligently reframes contrasting habits (e.g., spontaneous road trips vs. cozy home routines) as respectful, loving conversation starters and golden-balance date ideas.
 
 ### 4. 🕯️ Couple Experiences & Date Planner
-- 50+ curated couple date ideas (At-Home, Outdoor, Romantic, Culinary, Low-Budget).
+- 6 curated couple date ideas (At-Home, Outdoor, Romantic, Culinary, Low-Budget).
 - Filter by **Budget** (Free, $, $$, $$$), **Setting** (Home, Indoor, Outdoor), **Vibe** (Romantic, Adventurous, Relaxing, Playful), and **Duration**.
 - Save to Couple Bucket List and mark as completed.
 
@@ -62,7 +64,8 @@ Typography blends **Playfair Display** for poetic, elegant headlines with **Plus
 
 ### 6. 🏆 Weekly Couple Challenges & Collectible Badges
 - Small, achievable intimacy missions (e.g., "The 3 Unspoken Appreciations", "Digital Sunset Bubble", "Recreating First Date Spark").
-- Unlock collectible badges (*Grateful Hearts*, *Sanctuary of Peace*, *Nostalgic Spark*) and connection streaks without guilt.
+- Unlock collectible badges (*Grateful Hearts*, *Sanctuary of Peace*, *Nostalgic Spark*).
+- **Connection streak**: grows once a day when you both answer a question, and gently starts over after a missed day.
 
 ### 7. 🧭 "Where Are We Heading?" Future Alignment
 - Explore future pillars: Living Sanctuaries, Travel Horizons, Financial Harmony, and Family Traditions.
@@ -70,10 +73,15 @@ Typography blends **Playfair Display** for poetic, elegant headlines with **Plus
 
 ### 8. 📖 Private Couple Journal & Memory Timeline
 - Document unforgettable moments, candlelit balcony dinners, and first dates.
+- **Search & moods**: Find a memory by its words (accents don't matter) or by its mood.
+- **On this day**: A memory from the same day in an earlier year, or one or six months ago, comes back on its own.
+- **Time capsules**: Letters that stay sealed until the day you choose.
 - Chronological Memory Timeline with celebratory milestone badges (*First Spark*, *Adventure Unlocked*, *365 Days of Us*).
 
 ### 9. ⏳ Special Dates & Anniversary Calendar
-- Birthdays, anniversaries, and planned getaways with automatic countdown timers.
+- Countdowns for anniversaries, birthdays and milestones that return every year, and for trips and date nights that happen once.
+- **Days together**: Set the day you got together and see your next milestone (day 100, 500, 1000, or the next full year).
+- **Us in numbers**: A quiet look back at the questions, memories, notes and dates you have shared.
 
 ### 10. 🤖 Noor • AI Relationship Companion
 - An empathetic, non-judgmental guide.
@@ -137,8 +145,8 @@ lib/
 │   └── app_state_provider.dart         # Central reactive state & partner switcher
 ├── services/
 │   ├── ai_companion_service.dart       # Noor empathetic coaching logic
-│   ├── seed_data_service.dart          # 100+ questions, dates, challenges
-│   └── storage_service.dart            # SharedPreferences local persistence
+│   ├── seed_data_service.dart          # Questions, date ideas, challenges
+│   └── storage_service.dart            # Local persistence, personal data encrypted
 └── ui/
     ├── screens/
     │   ├── activities/                 # ActivitiesExplorer, SurpriseGenerator, Challenges
@@ -149,8 +157,8 @@ lib/
     │   ├── home/                       # HomeDashboardScreen
     │   ├── memories/                   # MemoriesHub, SpecialDates, AddMemoryModal
     │   ├── onboarding/                 # OnboardingScreen, PartnerInviteScreen
-    │   ├── profile/                    # ProfileSettingsScreen, SubscriptionScreen
-    │   └── main_navigation_shell.dart  # 5-tab persistent bottom navigation
+    │   ├── profile/                    # ProfileSettings, RelationshipStats, Subscription
+    │   └── main_navigation_shell.dart  # 3-tab persistent bottom navigation
     └── widgets/
         ├── confetti_overlay.dart       # Particle heart & petal burst animation
         ├── glass_card.dart             # Frosted romantic container
@@ -189,7 +197,7 @@ flutter run -d chrome
 ---
 
 ## 🧪 Testing & Verification
-GHARAR includes **74 comprehensive unit and widget tests** across 5 test suites:
+GHARAR includes **more than 370 unit and widget tests**, run in CI on every push. Some of the suites:
 - `test/auth_test.dart`: Validates Apple ID authentication, Email sign-in/registration, sign-out, demo bypass, and overflow-free responsive layout on compact screens (iPhone SE 320px).
 - `test/multilingual_localization_test.dart`: Validates the 8-language engine (AR, FA, DE, ES, FR, IT, TR, EN), bidirectional text direction (RTL/LTR), English fallbacks, and live switching.
 - `test/responsive_test.dart`: Validates multi-phone compatibility across iPhone SE 1st Gen (320px), SE 2nd/3rd (375px), iPhone 14/15/16 (390px), Galaxy S23 (393px), iPhone 15/16 Pro Max (430px), and 1.3x text scaling.

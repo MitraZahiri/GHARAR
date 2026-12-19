@@ -35,6 +35,7 @@ class StorageService {
   static const _keyLastNudgeSender = 'gharar_last_nudge_sender';
   static const _keyLastNudgeMessage = 'gharar_last_nudge_message';
   static const _keyLoveLanguages = 'gharar_love_languages';
+  static const _keyFavoriteQuestions = 'gharar_favorite_questions';
 
   /// Personal data: encrypted at rest whenever a [DataCipher] is given.
   static const _sensitiveKeys = {
@@ -48,6 +49,7 @@ class StorageService {
     _keyPartnerMoods,
     _keyLastNudgeMessage,
     _keyLoveLanguages,
+    _keyFavoriteQuestions,
   };
 
   final SharedPreferences _prefs;
@@ -310,6 +312,20 @@ class StorageService {
 
   Future<void> saveLoveLanguages(Map<String, String> languages) =>
       _write(_keyLoveLanguages, jsonEncode(languages));
+
+  // Favorite questions, by question id
+  Set<String> getFavoriteQuestions() {
+    final raw = _read(_keyFavoriteQuestions);
+    if (raw == null) return {};
+    try {
+      return (jsonDecode(raw) as List).map((id) => id.toString()).toSet();
+    } on FormatException {
+      return {};
+    }
+  }
+
+  Future<void> saveFavoriteQuestions(Set<String> ids) =>
+      _write(_keyFavoriteQuestions, jsonEncode(ids.toList()));
 
   // Love Nudge
   DateTime? getLastNudgeTime() {

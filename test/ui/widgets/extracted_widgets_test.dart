@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gharar/core/theme/app_theme.dart';
 import 'package:gharar/models/ai_message_model.dart';
+import 'package:gharar/core/localization/app_localizations.dart';
 import 'package:gharar/models/special_date_model.dart';
 import 'package:gharar/models/challenge_model.dart';
 import 'package:gharar/models/user_model.dart';
@@ -122,13 +123,19 @@ void main() {
 
         await tester.pumpWidget(
           _wrapWithMaterial(
-            SpecialDateItemTile(item: item, isDark: false, isTr: true),
+            SpecialDateItemTile(
+              item: item,
+              isDark: false,
+              isTr: true,
+              loc: AppLocalizations(const Locale('tr')),
+              now: now,
+            ),
           ),
         );
 
         expect(find.text('Romantik Hafta Sonu'), findsOneWidget);
         expect(find.text('✈️'), findsOneWidget);
-        expect(find.text('TRIP'), findsOneWidget);
+        expect(find.text('Seyahat'), findsOneWidget);
         expect(find.textContaining('gün'), findsOneWidget);
       },
     );

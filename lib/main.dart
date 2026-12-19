@@ -86,6 +86,13 @@ class _GhararAppState extends State<GhararApp> with WidgetsBindingObserver {
 
   // Keeps ThemeMode.system in step with the device's light/dark setting.
   @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      context.read<AppStateProvider>().refreshDay();
+    }
+  }
+
+  @override
   void didChangePlatformBrightness() {
     context.read<AppStateProvider>().setPlatformBrightness(
       WidgetsBinding.instance.platformDispatcher.platformBrightness,

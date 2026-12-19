@@ -1,3 +1,29 @@
+import '../core/utils/connection_streak.dart';
+
+/// Kinds of special dates; [key] is the stored value.
+enum SpecialDateCategory {
+  anniversary('Anniversary', '💍', 'dateAnniversary', repeatsYearly: true),
+  birthday('Birthday', '🎂', 'dateBirthday', repeatsYearly: true),
+  trip('Trip', '✈️', 'dateTrip', repeatsYearly: false),
+  dateNight('Date Night', '🍷', 'dateNight', repeatsYearly: false),
+  milestone('Milestone', '🏆', 'dateMilestone', repeatsYearly: true);
+
+  const SpecialDateCategory(
+    this.key,
+    this.icon,
+    this.labelKey, {
+    required this.repeatsYearly,
+  });
+
+  final String key;
+  final String icon;
+  final String labelKey;
+  final bool repeatsYearly;
+
+  static SpecialDateCategory fromKey(String key) =>
+      values.where((c) => c.key == key).firstOrNull ?? anniversary;
+}
+
 class SpecialDateModel {
   final String id;
   final String titleEn;
@@ -22,16 +48,36 @@ class SpecialDateModel {
 
   String title(bool isTr) => isTr ? titleTr : titleEn;
 
-  int get daysUntil {
-    final now = DateTime.now();
-    final today = DateTime(now.year, now.month, now.day);
-    // Find next recurrence if anniversary or birthday
-    var target = DateTime(today.year, date.month, date.day);
-    if (target.isBefore(today)) {
-      target = DateTime(today.year + 1, date.month, date.day);
+  int get daysUntil => daysUntilFrom(DateTime.now());
+
+  /// Days from [now] to the next time this date comes around. Negative for
+  /// a one-time event that is over.
+  int daysUntilFrom(DateTime now) {
+    if (!SpecialDateCategory.fromKey(category).repeatsYearly) {
+      return calendarDaysBetween(now, date);
     }
-    return target.difference(today).inDays;
+    final thisYear = calendarDaysBetween(
+      now,
+      DateTime(now.year, date.month, date.day),
+    );
+    if (thisYear >= 0) return thisYear;
+    return calendarDaysBetween(
+      now,
+      DateTime(now.year + 1, date.month, date.day),
+    );
   }
+
+  /// Soonest first; events that are over go last, the latest of them first.
+  static List<SpecialDateModel> sortedByUpcoming(
+    Iterable<SpecialDateModel> dates,
+    DateTime now,
+  ) => [...dates]..sort((a, b) {
+    final aDays = a.daysUntilFrom(now);
+    final bDays = b.daysUntilFrom(now);
+    if (aDays < 0 && bDays < 0) return bDays.compareTo(aDays);
+    if (aDays < 0 || bDays < 0) return aDays < 0 ? 1 : -1;
+    return aDays.compareTo(bDays);
+  });
 
   SpecialDateModel copyWith({
     String? id,

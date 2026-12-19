@@ -193,6 +193,65 @@ class AppLocalizations {
           'Leave a single fresh flower with a sweet handwritten note on the bathroom mirror.',
       'surpriseIdea7':
           'Blindfold your partner and give them a 3-course sensory taste test with strawberries, dark chocolate, and honey.',
+      // Connection streak
+      'streakActive':
+          'Blooming! Days in a row you have nurtured your bond: {days} 🔥',
+      'streakRestart':
+          'A new streak starts today. Answer a question together 🌱',
+      // Together since
+      'togetherSince': 'Together since {date}',
+      'togetherSinceEdit': 'Change the day you got together',
+      // Days together
+      'daysTogetherLabel': 'days together',
+      'milestoneDays': 'Day {n}',
+      'milestoneYears': 'Year {n}',
+      'milestoneNext': 'Next: {milestone} • days left: {days}',
+      'milestoneToday': 'Today: {milestone}! Celebrate each other 💛',
+      // Deleting
+      'deleteTitle': 'Delete?',
+      'deleteConfirm':
+          '“{item}” will be deleted for both of you. This can\'t be undone.',
+      'deleteAction': 'Delete',
+      // Journal search
+      'journalSearchHint': 'Search your memories',
+      'journalSearchClear': 'Clear search',
+      'journalNoMatch': 'No memories match your search.',
+      // On this day
+      'flashbackTitle': 'On this day',
+      'flashbackYearOne': '1 year ago',
+      'flashbackYears': '{n} years ago',
+      'flashbackMonthOne': '1 month ago',
+      'flashbackMonths': '{n} months ago',
+      // Special dates
+      'dateAddTitle': 'Add a special date',
+      'dateNameLabel': 'What are you counting down to?',
+      'dateAnniversary': 'Anniversary',
+      'dateBirthday': 'Birthday',
+      'dateTrip': 'Trip',
+      'dateNight': 'Date night',
+      'dateMilestone': 'Milestone',
+      'dateRepeats': 'Comes back every year',
+      'dateOnce': 'Happens once',
+      'dateStartCountdown': 'Start countdown ⏳',
+      'datePast': 'past',
+      // No special dates
+      'datesEmpty':
+          'No special dates yet. Add the next day you are looking forward to 💛',
+      // Favorite questions
+      'favorites': 'Favorites',
+      'favoriteAdd': 'Add to favorites',
+      'favoriteRemove': 'Remove from favorites',
+      'favoritesEmpty':
+          'No favorites yet. Tap the heart on a question you want to come back to.',
+      // Us in numbers
+      'statsTitle': 'Us in numbers',
+      'statsAnswers': 'Questions you both answered',
+      'statsMemories': 'Memories in your journal',
+      'statsNotes': 'Love notes between you',
+      'statsDates': 'Date ideas you tried',
+      'statsChallenges': 'Challenges completed',
+      'statsEmpty':
+          'Your story starts here. These numbers grow with every moment you share 🌱',
     },
 
     // ==========================================
@@ -357,6 +416,65 @@ class AppLocalizations {
           'Banyo aynasına ruj veya küçük bir not kağıdıyla gününü aydınlatacak tatlı bir sevgi sözcüğü bırak.',
       'surpriseIdea7':
           'Partnerinin gözlerini bağlayıp çilek, bitter çikolata ve bal gibi tatlarla 3 aşamalı duyusal bir tadım yaptır.',
+      // Connection streak
+      'streakActive':
+          'Harika! {days} gündür her gün sevginizi besliyorsunuz. 🔥',
+      'streakRestart':
+          'Yeni bir seri bugün başlıyor. Bir soruyu birlikte yanıtlayın 🌱',
+      // Together since
+      'togetherSince': 'Birlikteliğimizin başlangıcı: {date}',
+      'togetherSinceEdit': 'Birlikte olmaya başladığınız günü değiştir',
+      // Days together
+      'daysTogetherLabel': 'gündür birlikte',
+      'milestoneDays': '{n}. gün',
+      'milestoneYears': '{n}. yıl',
+      'milestoneNext': 'Sıradaki: {milestone} • {days} gün kaldı',
+      'milestoneToday': 'Bugün {milestone}! Birbirinizi kutlayın 💛',
+      // Deleting
+      'deleteTitle': 'Silinsin mi?',
+      'deleteConfirm':
+          '“{item}” ikiniz için de silinecek. Bu işlem geri alınamaz.',
+      'deleteAction': 'Sil',
+      // Journal search
+      'journalSearchHint': 'Anılarınızda arayın',
+      'journalSearchClear': 'Aramayı temizle',
+      'journalNoMatch': 'Aramanızla eşleşen anı yok.',
+      // On this day
+      'flashbackTitle': 'Geçmişte bugün',
+      'flashbackYearOne': '1 yıl önce',
+      'flashbackYears': '{n} yıl önce',
+      'flashbackMonthOne': '1 ay önce',
+      'flashbackMonths': '{n} ay önce',
+      // Special dates
+      'dateAddTitle': 'Özel gün ekle',
+      'dateNameLabel': 'Hangi günü bekliyorsunuz?',
+      'dateAnniversary': 'Yıldönümü',
+      'dateBirthday': 'Doğum günü',
+      'dateTrip': 'Seyahat',
+      'dateNight': 'Randevu',
+      'dateMilestone': 'Dönüm noktası',
+      'dateRepeats': 'Her yıl tekrarlanır',
+      'dateOnce': 'Bir kez olur',
+      'dateStartCountdown': 'Geri sayımı başlat ⏳',
+      'datePast': 'geçti',
+      // No special dates
+      'datesEmpty':
+          'Henüz özel gün yok. Heyecanla beklediğiniz bir sonraki günü ekleyin 💛',
+      // Favorite questions
+      'favorites': 'Favoriler',
+      'favoriteAdd': 'Favorilere ekle',
+      'favoriteRemove': 'Favorilerden çıkar',
+      'favoritesEmpty':
+          'Henüz favori yok. Geri dönmek istediğiniz sorunun kalbine dokunun.',
+      // Us in numbers
+      'statsTitle': 'Rakamlarla biz',
+      'statsAnswers': 'İkinizin de yanıtladığı sorular',
+      'statsMemories': 'Günlüğünüzdeki anılar',
+      'statsNotes': 'Aranızdaki sevgi notları',
+      'statsDates': 'Denediğiniz randevu fikirleri',
+      'statsChallenges': 'Tamamlanan görevler',
+      'statsEmpty':
+          'Hikâyeniz burada başlıyor. Bu rakamlar paylaştığınız her anla büyür 🌱',
     },
 
     // ==========================================
@@ -508,6 +626,62 @@ class AppLocalizations {
           'اترك وردة طازجة مع رسالة لطيفة بخط يدك على مرآة الحمّام.',
       'surpriseIdea7':
           'اعصب عيني شريكك وقدّم له تذوقًا حسيًا من 3 مراحل بالفراولة والشوكولاتة الداكنة والعسل.',
+      // Connection streak
+      'streakActive':
+          'رائع! عدد الأيام المتتالية التي رعيتما فيها حبكما: {days} 🔥',
+      'streakRestart': 'سلسلة جديدة تبدأ اليوم. أجيبا عن سؤال معًا 🌱',
+      // Together since
+      'togetherSince': 'معًا منذ {date}',
+      'togetherSinceEdit': 'تغيير يوم بداية علاقتكما',
+      // Days together
+      'daysTogetherLabel': 'يومًا معًا',
+      'milestoneDays': 'اليوم {n}',
+      'milestoneYears': 'السنة {n}',
+      'milestoneNext': 'التالي: {milestone} • الأيام المتبقية: {days}',
+      'milestoneToday': 'اليوم مناسبتكما: {milestone}! احتفلا ببعضكما 💛',
+      // Deleting
+      'deleteTitle': 'حذف؟',
+      'deleteConfirm': 'سيُحذف «{item}» لديكما معًا، ولا يمكن التراجع عن ذلك.',
+      'deleteAction': 'حذف',
+      // Journal search
+      'journalSearchHint': 'ابحثا في ذكرياتكما',
+      'journalSearchClear': 'مسح البحث',
+      'journalNoMatch': 'لا توجد ذكريات تطابق البحث.',
+      // On this day
+      'flashbackTitle': 'في مثل هذا اليوم',
+      'flashbackYearOne': 'قبل سنة',
+      'flashbackYears': 'عدد السنوات الماضية: {n}',
+      'flashbackMonthOne': 'قبل شهر',
+      'flashbackMonths': 'قبل {n} أشهر',
+      // Special dates
+      'dateAddTitle': 'إضافة يوم مميز',
+      'dateNameLabel': 'ما اليوم الذي تنتظرانه؟',
+      'dateAnniversary': 'ذكرى سنوية',
+      'dateBirthday': 'عيد ميلاد',
+      'dateTrip': 'رحلة',
+      'dateNight': 'موعد غرامي',
+      'dateMilestone': 'محطة مهمة',
+      'dateRepeats': 'يتكرر كل عام',
+      'dateOnce': 'يحدث مرة واحدة',
+      'dateStartCountdown': 'ابدأ العد التنازلي ⏳',
+      'datePast': 'مضى',
+      // No special dates
+      'datesEmpty': 'لا توجد أيام مميزة بعد. أضيفا اليوم الذي تتطلعان إليه 💛',
+      // Favorite questions
+      'favorites': 'المفضلة',
+      'favoriteAdd': 'إضافة إلى المفضلة',
+      'favoriteRemove': 'إزالة من المفضلة',
+      'favoritesEmpty':
+          'لا توجد أسئلة مفضلة بعد. اضغط على القلب بجانب سؤال تود العودة إليه.',
+      // Us in numbers
+      'statsTitle': 'نحن بالأرقام',
+      'statsAnswers': 'أسئلة أجبتما عنها معًا',
+      'statsMemories': 'ذكريات في يومياتكما',
+      'statsNotes': 'رسائل الحب بينكما',
+      'statsDates': 'أفكار مواعيد جربتماها',
+      'statsChallenges': 'تحديات مكتملة',
+      'statsEmpty':
+          'قصتكما تبدأ هنا. تكبر هذه الأرقام مع كل لحظة تتشاركانها 🌱',
     },
 
     // ==========================================
@@ -664,6 +838,64 @@ class AppLocalizations {
           'یک شاخه گل تازه با یادداشتی شیرین و دست‌نویس روی آینه‌ی حمام بگذار.',
       'surpriseIdea7':
           'چشم‌های همراهت را ببند و یک چشیدن حسی سه‌مرحله‌ای با توت‌فرنگی، شکلات تلخ و عسل برایش ترتیب بده.',
+      // Connection streak
+      'streakActive':
+          'عالی! {days} روز پیاپی است که به عشقتان رسیدگی می‌کنید. 🔥',
+      'streakRestart': 'امروز شروعی تازه است. با هم به یک پرسش پاسخ دهید 🌱',
+      // Together since
+      'togetherSince': 'با هم از {date}',
+      'togetherSinceEdit': 'تغییر روز آغاز رابطه',
+      // Days together
+      'daysTogetherLabel': 'روز با هم',
+      'milestoneDays': 'روز {n}',
+      'milestoneYears': 'سال {n}',
+      'milestoneNext': 'بعدی: {milestone} • {days} روز مانده',
+      'milestoneToday': 'امروز: {milestone}! با هم جشن بگیرید 💛',
+      // Deleting
+      'deleteTitle': 'حذف شود؟',
+      'deleteConfirm':
+          '«{item}» برای هر دوی شما حذف می‌شود و قابل بازگشت نیست.',
+      'deleteAction': 'حذف',
+      // Journal search
+      'journalSearchHint': 'جست‌وجو در خاطرات',
+      'journalSearchClear': 'پاک کردن جست‌وجو',
+      'journalNoMatch': 'خاطره‌ای با این جست‌وجو پیدا نشد.',
+      // On this day
+      'flashbackTitle': 'در چنین روزی',
+      'flashbackYearOne': 'یک سال پیش',
+      'flashbackYears': '{n} سال پیش',
+      'flashbackMonthOne': 'یک ماه پیش',
+      'flashbackMonths': '{n} ماه پیش',
+      // Special dates
+      'dateAddTitle': 'افزودن روز ویژه',
+      'dateNameLabel': 'منتظر چه روزی هستید؟',
+      'dateAnniversary': 'سالگرد',
+      'dateBirthday': 'تولد',
+      'dateTrip': 'سفر',
+      'dateNight': 'قرار عاشقانه',
+      'dateMilestone': 'نقطه‌ی عطف',
+      'dateRepeats': 'هر سال تکرار می‌شود',
+      'dateOnce': 'فقط یک بار',
+      'dateStartCountdown': 'شروع شمارش معکوس ⏳',
+      'datePast': 'گذشت',
+      // No special dates
+      'datesEmpty':
+          'هنوز روز ویژه‌ای ندارید. روزی را که چشم‌به‌راهش هستید اضافه کنید 💛',
+      // Favorite questions
+      'favorites': 'موردعلاقه‌ها',
+      'favoriteAdd': 'افزودن به موردعلاقه‌ها',
+      'favoriteRemove': 'حذف از موردعلاقه‌ها',
+      'favoritesEmpty':
+          'هنوز پرسش موردعلاقه‌ای ندارید. روی قلب پرسشی بزنید که می‌خواهید به آن برگردید.',
+      // Us in numbers
+      'statsTitle': 'ما به روایت اعداد',
+      'statsAnswers': 'پرسش‌هایی که هر دو پاسخ داده‌اید',
+      'statsMemories': 'خاطره‌های دفترتان',
+      'statsNotes': 'یادداشت‌های عاشقانه‌ی شما',
+      'statsDates': 'ایده‌های قراری که امتحان کرده‌اید',
+      'statsChallenges': 'چالش‌های انجام‌شده',
+      'statsEmpty':
+          'داستان شما از اینجا آغاز می‌شود. این عددها با هر لحظه‌ی مشترک بیشتر می‌شوند 🌱',
     },
 
     // ==========================================
@@ -824,6 +1056,65 @@ class AppLocalizations {
           'Lege eine frische Blume mit einer süßen handgeschriebenen Nachricht an den Badezimmerspiegel.',
       'surpriseIdea7':
           'Verbinde deinem Schatz die Augen und veranstalte eine Geschmacksprobe in 3 Gängen mit Erdbeeren, Zartbitterschokolade und Honig.',
+      // Connection streak
+      'streakActive':
+          'Wunderbar! Tage in Folge, an denen ihr eure Liebe gepflegt habt: {days} 🔥',
+      'streakRestart':
+          'Heute beginnt eine neue Serie. Beantwortet gemeinsam eine Frage 🌱',
+      // Together since
+      'togetherSince': 'Zusammen seit {date}',
+      'togetherSinceEdit': 'Tag eures Zusammenkommens ändern',
+      // Days together
+      'daysTogetherLabel': 'Tage zusammen',
+      'milestoneDays': 'Tag {n}',
+      'milestoneYears': 'Jahr {n}',
+      'milestoneNext': 'Als Nächstes: {milestone} • Tage übrig: {days}',
+      'milestoneToday': 'Heute: {milestone}! Feiert einander 💛',
+      // Deleting
+      'deleteTitle': 'Löschen?',
+      'deleteConfirm':
+          '„{item}“ wird für euch beide gelöscht. Das kann nicht rückgängig gemacht werden.',
+      'deleteAction': 'Löschen',
+      // Journal search
+      'journalSearchHint': 'Erinnerungen durchsuchen',
+      'journalSearchClear': 'Suche löschen',
+      'journalNoMatch': 'Keine Erinnerung passt zu deiner Suche.',
+      // On this day
+      'flashbackTitle': 'An diesem Tag',
+      'flashbackYearOne': 'vor 1 Jahr',
+      'flashbackYears': 'vor {n} Jahren',
+      'flashbackMonthOne': 'vor 1 Monat',
+      'flashbackMonths': 'vor {n} Monaten',
+      // Special dates
+      'dateAddTitle': 'Besonderen Tag hinzufügen',
+      'dateNameLabel': 'Worauf freut ihr euch?',
+      'dateAnniversary': 'Jahrestag',
+      'dateBirthday': 'Geburtstag',
+      'dateTrip': 'Reise',
+      'dateNight': 'Date',
+      'dateMilestone': 'Meilenstein',
+      'dateRepeats': 'Kehrt jedes Jahr wieder',
+      'dateOnce': 'Findet einmal statt',
+      'dateStartCountdown': 'Countdown starten ⏳',
+      'datePast': 'vorbei',
+      // No special dates
+      'datesEmpty':
+          'Noch keine besonderen Tage. Fügt den nächsten Tag hinzu, auf den ihr euch freut 💛',
+      // Favorite questions
+      'favorites': 'Favoriten',
+      'favoriteAdd': 'Zu Favoriten hinzufügen',
+      'favoriteRemove': 'Aus Favoriten entfernen',
+      'favoritesEmpty':
+          'Noch keine Favoriten. Tippe auf das Herz einer Frage, zu der du zurückkehren möchtest.',
+      // Us in numbers
+      'statsTitle': 'Wir in Zahlen',
+      'statsAnswers': 'Fragen, die ihr beide beantwortet habt',
+      'statsMemories': 'Erinnerungen im Tagebuch',
+      'statsNotes': 'Liebesnachrichten zwischen euch',
+      'statsDates': 'Ausprobierte Date-Ideen',
+      'statsChallenges': 'Geschaffte Challenges',
+      'statsEmpty':
+          'Eure Geschichte beginnt hier. Diese Zahlen wachsen mit jedem gemeinsamen Moment 🌱',
     },
 
     // ==========================================
@@ -980,6 +1271,65 @@ class AppLocalizations {
           'Deja una flor fresca con una nota dulce escrita a mano en el espejo del baño.',
       'surpriseIdea7':
           'Venda los ojos a tu pareja y ofrécele una cata sensorial de 3 pasos con fresas, chocolate negro y miel.',
+      // Connection streak
+      'streakActive':
+          '¡Maravilloso! Días seguidos cuidando vuestro amor: {days} 🔥',
+      'streakRestart':
+          'Hoy empieza una nueva racha. Responded juntos a una pregunta 🌱',
+      // Together since
+      'togetherSince': 'Juntos desde: {date}',
+      'togetherSinceEdit': 'Cambiar el día en que empezasteis',
+      // Days together
+      'daysTogetherLabel': 'días juntos',
+      'milestoneDays': 'Día {n}',
+      'milestoneYears': 'Año {n}',
+      'milestoneNext': 'Próximo: {milestone} • días restantes: {days}',
+      'milestoneToday': '¡Hoy: {milestone}! Celebraos 💛',
+      // Deleting
+      'deleteTitle': '¿Eliminar?',
+      'deleteConfirm':
+          '«{item}» se eliminará para los dos. Esta acción no se puede deshacer.',
+      'deleteAction': 'Eliminar',
+      // Journal search
+      'journalSearchHint': 'Busca en vuestros recuerdos',
+      'journalSearchClear': 'Borrar búsqueda',
+      'journalNoMatch': 'Ningún recuerdo coincide con la búsqueda.',
+      // On this day
+      'flashbackTitle': 'Un día como hoy',
+      'flashbackYearOne': 'hace 1 año',
+      'flashbackYears': 'hace {n} años',
+      'flashbackMonthOne': 'hace 1 mes',
+      'flashbackMonths': 'hace {n} meses',
+      // Special dates
+      'dateAddTitle': 'Añadir una fecha especial',
+      'dateNameLabel': '¿Qué día estáis esperando?',
+      'dateAnniversary': 'Aniversario',
+      'dateBirthday': 'Cumpleaños',
+      'dateTrip': 'Viaje',
+      'dateNight': 'Cita',
+      'dateMilestone': 'Momento clave',
+      'dateRepeats': 'Se repite cada año',
+      'dateOnce': 'Ocurre una vez',
+      'dateStartCountdown': 'Empezar la cuenta atrás ⏳',
+      'datePast': 'pasado',
+      // No special dates
+      'datesEmpty':
+          'Aún no hay fechas especiales. Añadid el próximo día que os hace ilusión 💛',
+      // Favorite questions
+      'favorites': 'Favoritas',
+      'favoriteAdd': 'Añadir a favoritas',
+      'favoriteRemove': 'Quitar de favoritas',
+      'favoritesEmpty':
+          'Aún no hay favoritas. Toca el corazón de una pregunta a la que quieras volver.',
+      // Us in numbers
+      'statsTitle': 'Nosotros en números',
+      'statsAnswers': 'Preguntas que respondisteis los dos',
+      'statsMemories': 'Recuerdos en vuestro diario',
+      'statsNotes': 'Notas de amor entre vosotros',
+      'statsDates': 'Ideas de citas que probasteis',
+      'statsChallenges': 'Retos completados',
+      'statsEmpty':
+          'Vuestra historia empieza aquí. Estos números crecen con cada momento compartido 🌱',
     },
 
     // ==========================================
@@ -1138,6 +1488,65 @@ class AppLocalizations {
           'Laisse une fleur fraîche et un petit mot doux écrit à la main sur le miroir de la salle de bain.',
       'surpriseIdea7':
           'Bande les yeux de ton partenaire et offre-lui une dégustation sensorielle en 3 étapes : fraises, chocolat noir et miel.',
+      // Connection streak
+      'streakActive':
+          'Magnifique ! Jours d\'affilée à nourrir votre amour : {days} 🔥',
+      'streakRestart':
+          'Une nouvelle série commence aujourd\'hui. Répondez ensemble à une question 🌱',
+      // Together since
+      'togetherSince': 'Ensemble depuis : {date}',
+      'togetherSinceEdit': 'Modifier le jour de votre rencontre amoureuse',
+      // Days together
+      'daysTogetherLabel': 'jours ensemble',
+      'milestoneDays': 'Jour {n}',
+      'milestoneYears': 'Année {n}',
+      'milestoneNext': 'À venir : {milestone} • jours restants : {days}',
+      'milestoneToday': 'Aujourd\'hui : {milestone} ! Fêtez votre amour 💛',
+      // Deleting
+      'deleteTitle': 'Supprimer ?',
+      'deleteConfirm':
+          '« {item} » sera supprimé pour vous deux. Cette action est irréversible.',
+      'deleteAction': 'Supprimer',
+      // Journal search
+      'journalSearchHint': 'Rechercher dans vos souvenirs',
+      'journalSearchClear': 'Effacer la recherche',
+      'journalNoMatch': 'Aucun souvenir ne correspond à la recherche.',
+      // On this day
+      'flashbackTitle': 'Ce jour-là',
+      'flashbackYearOne': 'il y a 1 an',
+      'flashbackYears': 'il y a {n} ans',
+      'flashbackMonthOne': 'il y a 1 mois',
+      'flashbackMonths': 'il y a {n} mois',
+      // Special dates
+      'dateAddTitle': 'Ajouter une date spéciale',
+      'dateNameLabel': 'Quel jour attendez-vous ?',
+      'dateAnniversary': 'Anniversaire de couple',
+      'dateBirthday': 'Anniversaire',
+      'dateTrip': 'Voyage',
+      'dateNight': 'Rendez-vous',
+      'dateMilestone': 'Étape',
+      'dateRepeats': 'Revient chaque année',
+      'dateOnce': 'N\'a lieu qu\'une fois',
+      'dateStartCountdown': 'Lancer le compte à rebours ⏳',
+      'datePast': 'passé',
+      // No special dates
+      'datesEmpty':
+          'Pas encore de date spéciale. Ajoutez le prochain jour que vous attendez 💛',
+      // Favorite questions
+      'favorites': 'Favoris',
+      'favoriteAdd': 'Ajouter aux favoris',
+      'favoriteRemove': 'Retirer des favoris',
+      'favoritesEmpty':
+          'Pas encore de favoris. Touchez le cœur d\'une question à laquelle vous voulez revenir.',
+      // Us in numbers
+      'statsTitle': 'Nous en chiffres',
+      'statsAnswers': 'Questions auxquelles vous avez répondu tous les deux',
+      'statsMemories': 'Souvenirs dans votre journal',
+      'statsNotes': 'Mots doux entre vous',
+      'statsDates': 'Idées de rendez-vous essayées',
+      'statsChallenges': 'Défis relevés',
+      'statsEmpty':
+          'Votre histoire commence ici. Ces chiffres grandissent à chaque moment partagé 🌱',
     },
 
     // ==========================================
@@ -1294,6 +1703,65 @@ class AppLocalizations {
           'Lascia un fiore fresco con un dolce biglietto scritto a mano sullo specchio del bagno.',
       'surpriseIdea7':
           'Benda gli occhi al tuo partner e offrigli una degustazione sensoriale in 3 tappe con fragole, cioccolato fondente e miele.',
+      // Connection streak
+      'streakActive':
+          'Splendido! Giorni di fila in cui avete curato il vostro amore: {days} 🔥',
+      'streakRestart':
+          'Oggi inizia una nuova serie. Rispondete insieme a una domanda 🌱',
+      // Together since
+      'togetherSince': 'Insieme dal {date}',
+      'togetherSinceEdit': 'Cambia il giorno in cui vi siete messi insieme',
+      // Days together
+      'daysTogetherLabel': 'giorni insieme',
+      'milestoneDays': 'Giorno {n}',
+      'milestoneYears': 'Anno {n}',
+      'milestoneNext': 'Prossimo: {milestone} • giorni mancanti: {days}',
+      'milestoneToday': 'Oggi: {milestone}! Festeggiatevi 💛',
+      // Deleting
+      'deleteTitle': 'Eliminare?',
+      'deleteConfirm':
+          '“{item}” verrà eliminato per entrambi. L\'operazione non può essere annullata.',
+      'deleteAction': 'Elimina',
+      // Journal search
+      'journalSearchHint': 'Cerca nei vostri ricordi',
+      'journalSearchClear': 'Cancella ricerca',
+      'journalNoMatch': 'Nessun ricordo corrisponde alla ricerca.',
+      // On this day
+      'flashbackTitle': 'In questo giorno',
+      'flashbackYearOne': '1 anno fa',
+      'flashbackYears': '{n} anni fa',
+      'flashbackMonthOne': '1 mese fa',
+      'flashbackMonths': '{n} mesi fa',
+      // Special dates
+      'dateAddTitle': 'Aggiungi una data speciale',
+      'dateNameLabel': 'Quale giorno aspettate?',
+      'dateAnniversary': 'Anniversario',
+      'dateBirthday': 'Compleanno',
+      'dateTrip': 'Viaggio',
+      'dateNight': 'Appuntamento',
+      'dateMilestone': 'Traguardo',
+      'dateRepeats': 'Si ripete ogni anno',
+      'dateOnce': 'Accade una volta',
+      'dateStartCountdown': 'Avvia il conto alla rovescia ⏳',
+      'datePast': 'passato',
+      // No special dates
+      'datesEmpty':
+          'Ancora nessuna data speciale. Aggiungete il prossimo giorno che aspettate 💛',
+      // Favorite questions
+      'favorites': 'Preferite',
+      'favoriteAdd': 'Aggiungi alle preferite',
+      'favoriteRemove': 'Rimuovi dalle preferite',
+      'favoritesEmpty':
+          'Ancora nessuna preferita. Tocca il cuore di una domanda a cui vuoi tornare.',
+      // Us in numbers
+      'statsTitle': 'Noi in numeri',
+      'statsAnswers': 'Domande a cui avete risposto entrambi',
+      'statsMemories': 'Ricordi nel vostro diario',
+      'statsNotes': 'Bigliettini d\'amore tra voi',
+      'statsDates': 'Idee per appuntamenti provate',
+      'statsChallenges': 'Sfide completate',
+      'statsEmpty':
+          'La vostra storia inizia qui. Questi numeri crescono con ogni momento condiviso 🌱',
     },
   };
 
