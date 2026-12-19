@@ -18,6 +18,7 @@ import '../models/love_language.dart';
 import '../core/localization/app_language.dart';
 import '../core/localization/app_localizations.dart';
 import '../core/utils/connection_streak.dart';
+import '../core/utils/daily_question.dart';
 import '../core/utils/person_name.dart';
 import '../services/home_widget_service.dart';
 import '../services/note_media_service.dart';
@@ -63,7 +64,9 @@ class AppStateProvider extends ChangeNotifier {
   String? _cloudSyncError;
 
   List<QuestionModel> _questions = [];
-  int _currentQuestionIndex = 0;
+  // A question drawn by hand replaces the daily one until the day ends.
+  int? _pickedQuestionIndex;
+  DateTime? _pickedQuestionAt;
   Map<String, List<AnswerModel>> _answersMap = {};
 
   List<ActivityModel> _activities = [];
@@ -152,10 +155,21 @@ class AppStateProvider extends ChangeNotifier {
   }
 
   List<QuestionModel> get questions => _questions;
-  int get currentQuestionIndex => _currentQuestionIndex;
+  int get currentQuestionIndex {
+    final picked = _pickedQuestionIndex;
+    final pickedAt = _pickedQuestionAt;
+    final now = _clock();
+    if (picked != null &&
+        pickedAt != null &&
+        DateUtils.isSameDay(pickedAt, now)) {
+      return picked;
+    }
+    return questionIndexForDay(now, _questions.length);
+  }
+
   QuestionModel? get currentQuestion =>
       _questions.isNotEmpty
-          ? _questions[_currentQuestionIndex % _questions.length]
+          ? _questions[currentQuestionIndex % _questions.length]
           : null;
 
   Map<String, List<AnswerModel>> get answersMap => _answersMap;
@@ -1113,25 +1127,33 @@ class AppStateProvider extends ChangeNotifier {
   // Daily Questions Logic
   void nextQuestion() {
     if (_questions.isEmpty) return;
-    _currentQuestionIndex = (_currentQuestionIndex + 1) % _questions.length;
-    notifyListeners();
+    _pickQuestion((currentQuestionIndex + 1) % _questions.length);
   }
 
   void setQuestionIndex(int index) {
     if (index >= 0 && index < _questions.length) {
-      _currentQuestionIndex = index;
-      notifyListeners();
+      _pickQuestion(index);
     }
   }
 
   void drawRandomQuestion() {
     if (_questions.isEmpty) return;
     final rand = Random();
+    final current = currentQuestionIndex;
     int nextIdx;
     do {
       nextIdx = rand.nextInt(_questions.length);
-    } while (nextIdx == _currentQuestionIndex && _questions.length > 1);
-    _currentQuestionIndex = nextIdx;
+    } while (nextIdx == current && _questions.length > 1);
+    _pickQuestion(nextIdx);
+  }
+
+  /// Called when the app comes back to the front: the daily question, streak
+  /// and countdowns may belong to a new day.
+  void refreshDay() => notifyListeners();
+
+  void _pickQuestion(int index) {
+    _pickedQuestionIndex = index;
+    _pickedQuestionAt = _clock();
     notifyListeners();
   }
 
