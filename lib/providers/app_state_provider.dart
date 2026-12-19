@@ -17,6 +17,7 @@ import '../models/love_note_model.dart';
 import '../models/love_language.dart';
 import '../core/localization/app_language.dart';
 import '../core/localization/app_localizations.dart';
+import '../core/utils/connection_streak.dart';
 import '../core/utils/person_name.dart';
 import '../services/home_widget_service.dart';
 import '../services/note_media_service.dart';
@@ -229,6 +230,17 @@ class AppStateProvider extends ChangeNotifier {
   DateTime get now => _clock();
 
   bool get isPartnerLinked => _couple?.isLinked ?? false;
+
+  /// Days in a row with a mutual reveal; zero once a whole day was missed.
+  int get connectionStreak {
+    final couple = _couple;
+    if (couple == null) return 0;
+    return visibleStreak(
+      current: couple.connectionStreak,
+      last: couple.streakLastMaintained,
+      now: _clock(),
+    );
+  }
 
   /// True when signed in with Firebase, so invite codes work across phones.
   bool get canPairOnline => _cloud?.isActive ?? false;
@@ -1066,7 +1078,7 @@ class AppStateProvider extends ChangeNotifier {
       inviteCode: CloudSyncService.newInviteCode(),
       anniversaryDate: DateTime.now(),
       connectionStreak: 1,
-      streakLastMaintained: DateTime.now(),
+      streakLastMaintained: _clock(),
       isLinked: false,
     );
     _storage.saveCouple(_couple!);
@@ -1152,6 +1164,7 @@ class AppStateProvider extends ChangeNotifier {
     required String answerText,
     int? selectedOptionIndex,
   }) {
+    final wasRevealed = isBothAnswered(questionId);
     final list = List<AnswerModel>.from(_answersMap[questionId] ?? []);
     // Remove old answer by this partner if exists
     list.removeWhere((a) => a.authorId == activePartner.id);
@@ -1171,13 +1184,8 @@ class AppStateProvider extends ChangeNotifier {
     _storage.saveAnswers(_answersMap);
     _cloudCoupleWrite((cloud, id) => cloud.saveAnswer(id, answer));
 
-    // If both answered, increment connection streak if not done today
-    if (list.length >= 2 && _couple != null) {
-      _couple = _couple!.copyWith(
-        connectionStreak: _couple!.connectionStreak + 1,
-        streakLastMaintained: DateTime.now(),
-      );
-      _storage.saveCouple(_couple!);
+    if (!wasRevealed && isBothAnswered(questionId)) {
+      _maintainStreak();
       _syncCouple();
     }
 
@@ -1224,6 +1232,7 @@ class AppStateProvider extends ChangeNotifier {
         break;
     }
 
+    final wasRevealed = isBothAnswered(questionId);
     final list = List<AnswerModel>.from(_answersMap[questionId] ?? []);
     list.removeWhere((a) => a.authorId == partner.id);
 
@@ -1242,15 +1251,25 @@ class AppStateProvider extends ChangeNotifier {
     _answersMap[questionId] = list;
     _storage.saveAnswers(_answersMap);
 
-    if (list.length >= 2 && _couple != null) {
-      _couple = _couple!.copyWith(
-        connectionStreak: _couple!.connectionStreak + 1,
-        streakLastMaintained: DateTime.now(),
-      );
-      _storage.saveCouple(_couple!);
-    }
+    if (!wasRevealed && isBothAnswered(questionId)) _maintainStreak();
 
     notifyListeners();
+  }
+
+  void _maintainStreak() {
+    final couple = _couple;
+    if (couple == null) return;
+    final now = _clock();
+    final updated = couple.copyWith(
+      connectionStreak: nextStreak(
+        current: couple.connectionStreak,
+        last: couple.streakLastMaintained,
+        now: now,
+      ),
+      streakLastMaintained: now,
+    );
+    _couple = updated;
+    _storage.saveCouple(updated);
   }
 
   void addReactionEmoji(String questionId, String answerId, String emoji) {

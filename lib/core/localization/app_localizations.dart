@@ -193,6 +193,11 @@ class AppLocalizations {
           'Leave a single fresh flower with a sweet handwritten note on the bathroom mirror.',
       'surpriseIdea7':
           'Blindfold your partner and give them a 3-course sensory taste test with strawberries, dark chocolate, and honey.',
+      // Connection streak
+      'streakActive':
+          'Blooming! Days in a row you have nurtured your bond: {days} 🔥',
+      'streakRestart':
+          'A new streak starts today. Answer a question together 🌱',
     },
 
     // ==========================================
@@ -357,6 +362,11 @@ class AppLocalizations {
           'Banyo aynasına ruj veya küçük bir not kağıdıyla gününü aydınlatacak tatlı bir sevgi sözcüğü bırak.',
       'surpriseIdea7':
           'Partnerinin gözlerini bağlayıp çilek, bitter çikolata ve bal gibi tatlarla 3 aşamalı duyusal bir tadım yaptır.',
+      // Connection streak
+      'streakActive':
+          'Harika! {days} gündür her gün sevginizi besliyorsunuz. 🔥',
+      'streakRestart':
+          'Yeni bir seri bugün başlıyor. Bir soruyu birlikte yanıtlayın 🌱',
     },
 
     // ==========================================
@@ -508,6 +518,10 @@ class AppLocalizations {
           'اترك وردة طازجة مع رسالة لطيفة بخط يدك على مرآة الحمّام.',
       'surpriseIdea7':
           'اعصب عيني شريكك وقدّم له تذوقًا حسيًا من 3 مراحل بالفراولة والشوكولاتة الداكنة والعسل.',
+      // Connection streak
+      'streakActive':
+          'رائع! عدد الأيام المتتالية التي رعيتما فيها حبكما: {days} 🔥',
+      'streakRestart': 'سلسلة جديدة تبدأ اليوم. أجيبا عن سؤال معًا 🌱',
     },
 
     // ==========================================
@@ -664,6 +678,10 @@ class AppLocalizations {
           'یک شاخه گل تازه با یادداشتی شیرین و دست‌نویس روی آینه‌ی حمام بگذار.',
       'surpriseIdea7':
           'چشم‌های همراهت را ببند و یک چشیدن حسی سه‌مرحله‌ای با توت‌فرنگی، شکلات تلخ و عسل برایش ترتیب بده.',
+      // Connection streak
+      'streakActive':
+          'عالی! {days} روز پیاپی است که به عشقتان رسیدگی می‌کنید. 🔥',
+      'streakRestart': 'امروز شروعی تازه است. با هم به یک پرسش پاسخ دهید 🌱',
     },
 
     // ==========================================
@@ -824,6 +842,11 @@ class AppLocalizations {
           'Lege eine frische Blume mit einer süßen handgeschriebenen Nachricht an den Badezimmerspiegel.',
       'surpriseIdea7':
           'Verbinde deinem Schatz die Augen und veranstalte eine Geschmacksprobe in 3 Gängen mit Erdbeeren, Zartbitterschokolade und Honig.',
+      // Connection streak
+      'streakActive':
+          'Wunderbar! Tage in Folge, an denen ihr eure Liebe gepflegt habt: {days} 🔥',
+      'streakRestart':
+          'Heute beginnt eine neue Serie. Beantwortet gemeinsam eine Frage 🌱',
     },
 
     // ==========================================
@@ -980,6 +1003,11 @@ class AppLocalizations {
           'Deja una flor fresca con una nota dulce escrita a mano en el espejo del baño.',
       'surpriseIdea7':
           'Venda los ojos a tu pareja y ofrécele una cata sensorial de 3 pasos con fresas, chocolate negro y miel.',
+      // Connection streak
+      'streakActive':
+          '¡Maravilloso! Días seguidos cuidando vuestro amor: {days} 🔥',
+      'streakRestart':
+          'Hoy empieza una nueva racha. Responded juntos a una pregunta 🌱',
     },
 
     // ==========================================
@@ -1138,6 +1166,11 @@ class AppLocalizations {
           'Laisse une fleur fraîche et un petit mot doux écrit à la main sur le miroir de la salle de bain.',
       'surpriseIdea7':
           'Bande les yeux de ton partenaire et offre-lui une dégustation sensorielle en 3 étapes : fraises, chocolat noir et miel.',
+      // Connection streak
+      'streakActive':
+          'Magnifique ! Jours d\'affilée à nourrir votre amour : {days} 🔥',
+      'streakRestart':
+          'Une nouvelle série commence aujourd\'hui. Répondez ensemble à une question 🌱',
     },
 
     // ==========================================
@@ -1294,6 +1327,11 @@ class AppLocalizations {
           'Lascia un fiore fresco con un dolce biglietto scritto a mano sullo specchio del bagno.',
       'surpriseIdea7':
           'Benda gli occhi al tuo partner e offrigli una degustazione sensoriale in 3 tappe con fragole, cioccolato fondente e miele.',
+      // Connection streak
+      'streakActive':
+          'Splendido! Giorni di fila in cui avete curato il vostro amore: {days} 🔥',
+      'streakRestart':
+          'Oggi inizia una nuova serie. Rispondete insieme a una domanda 🌱',
     },
   };
 

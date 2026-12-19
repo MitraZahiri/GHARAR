@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../../../core/localization/app_localizations.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../../../models/couple_model.dart';
@@ -37,6 +38,12 @@ class HomeDashboardScreen extends StatelessWidget {
     );
     final otherPartner = context.select<AppStateProvider, UserModel>(
       (p) => p.otherPartner,
+    );
+    final streak = context.select<AppStateProvider, int>(
+      (p) => p.connectionStreak,
+    );
+    final loc = AppLocalizations(
+      context.select<AppStateProvider, Locale>((p) => p.locale),
     );
     final currentQ = context.select<AppStateProvider, QuestionModel?>(
       (p) => p.currentQuestion,
@@ -109,7 +116,7 @@ class HomeDashboardScreen extends StatelessWidget {
                   const SizedBox(width: 8),
                   if (couple != null)
                     StreakBadge(
-                      streakDays: couple.connectionStreak,
+                      streakDays: streak,
                       onTap: () {
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(
@@ -119,9 +126,11 @@ class HomeDashboardScreen extends StatelessWidget {
                               borderRadius: BorderRadius.circular(16),
                             ),
                             content: Text(
-                              isTr
-                                  ? 'Harika! ${couple.connectionStreak} gündür her gün sevginizi besliyorsunuz. 🔥'
-                                  : 'Blooming! You have nurtured your bond for ${couple.connectionStreak} consecutive days. 🔥',
+                              streak == 0
+                                  ? loc.t('streakRestart')
+                                  : loc.format('streakActive', {
+                                    'days': '$streak',
+                                  }),
                             ),
                           ),
                         );

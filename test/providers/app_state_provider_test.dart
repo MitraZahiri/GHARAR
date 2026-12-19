@@ -142,7 +142,8 @@ void main() {
 
         expect(provider.getAnswerForOtherPartner(qId), isNotNull);
         expect(provider.isBothAnswered(qId), isTrue);
-        expect(provider.couple!.connectionStreak, initialStreak + 1);
+        // Onboarding already counted today; a streak grows once per day.
+        expect(provider.couple!.connectionStreak, initialStreak);
 
         // Add reaction emoji
         final otherAns = provider.getAnswerForOtherPartner(qId)!;
