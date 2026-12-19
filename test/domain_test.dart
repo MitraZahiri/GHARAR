@@ -105,10 +105,7 @@ void main() {
       provider.toggleCompleteChallenge(chId);
 
       final challenge = provider.challenges.firstWhere((c) => c.id == chId);
-      expect(
-        challenge.isCompleted,
-        isFalse,
-      ); // Was true initially in seed, so toggles to false or true
+      expect(challenge.isCompleted, isTrue);
     });
 
     test('Journal entry creation persists correctly', () {

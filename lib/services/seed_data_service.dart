@@ -351,7 +351,6 @@ class SeedDataService {
         'Yıllardır izlemediğiniz nostaljik bir aşk klasiği seçin.',
         'Taze patlamış mısırı tereyağı ve tarçınla lezzetlendirin.',
       ],
-      isCompleted: true,
     ),
     ActivityModel(
       id: 'act_3',
@@ -467,8 +466,6 @@ class SeedDataService {
       badgeNameTr: 'Şükran Dolu Kalpler',
       encouragementEn: 'Gratitude is the soil where romance thrives.',
       encouragementTr: 'Şükran, romantizmin en güzel kök saldığı topraktır.',
-      isCompleted: true,
-      completedAt: DateTime.now().subtract(const Duration(days: 3)),
     ),
     ChallengeModel(
       id: 'ch_w2',
