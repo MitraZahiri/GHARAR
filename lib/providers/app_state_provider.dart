@@ -926,7 +926,7 @@ class AppStateProvider extends ChangeNotifier {
   Future<bool> requestPinHomeWidget() => _homeWidgetService.requestPin();
 
   void _addLoveNote(LoveNoteModel note) {
-    _loveNotes.insert(0, note);
+    _loveNotes = [note, ..._loveNotes];
     _storage.saveLoveNotes(_loveNotes);
     if (!note.id.startsWith(_simulatedNotePrefix)) {
       _cloudCoupleWrite((cloud, id) => cloud.saveLoveNote(id, note));
@@ -978,7 +978,7 @@ class AppStateProvider extends ChangeNotifier {
   Future<void> deleteLoveNote(String noteId) async {
     final note = _loveNotes.where((n) => n.id == noteId).firstOrNull;
     if (note == null) return;
-    _loveNotes.removeWhere((n) => n.id == noteId);
+    _loveNotes = _loveNotes.where((n) => n.id != noteId).toList();
     _storage.saveLoveNotes(_loveNotes);
     _cloudCoupleWrite((cloud, id) => cloud.deleteLoveNote(id, noteId));
     notifyListeners();
@@ -1357,7 +1357,8 @@ class AppStateProvider extends ChangeNotifier {
       tags: tags,
     );
 
-    _journalEntries.insert(0, newEntry);
+    // New lists, so context.select sees a change and open screens rebuild.
+    _journalEntries = [newEntry, ..._journalEntries];
     _storage.saveJournal(_journalEntries);
     _cloudCoupleWrite((cloud, id) => cloud.saveJournalEntry(id, newEntry));
     notifyListeners();
@@ -1382,8 +1383,8 @@ class AppStateProvider extends ChangeNotifier {
       notes: notes,
     );
 
-    _specialDates.add(newDate);
-    _specialDates.sort((a, b) => a.daysUntil.compareTo(b.daysUntil));
+    _specialDates = [..._specialDates, newDate]
+      ..sort((a, b) => a.daysUntil.compareTo(b.daysUntil));
     _storage.saveSpecialDates(_specialDates);
     _cloudCoupleWrite((cloud, id) => cloud.saveSpecialDate(id, newDate));
     notifyListeners();
@@ -1401,7 +1402,7 @@ class AppStateProvider extends ChangeNotifier {
       timestamp: DateTime.now(),
     );
 
-    _aiMessages.add(userMsg);
+    _aiMessages = [..._aiMessages, userMsg];
     _isGeneratingAI = true;
     notifyListeners();
 
@@ -1410,7 +1411,7 @@ class AppStateProvider extends ChangeNotifier {
         userPrompt: prompt,
         isTurkish: isTurkish,
       );
-      _aiMessages.add(response);
+      _aiMessages = [..._aiMessages, response];
     } finally {
       _isGeneratingAI = false;
       notifyListeners();
