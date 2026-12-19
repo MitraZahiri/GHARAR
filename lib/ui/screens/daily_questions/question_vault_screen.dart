@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../../../core/localization/app_localizations.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../../../models/question_model.dart';
 import '../../../providers/app_state_provider.dart';
+import '../../widgets/favorite_question_button.dart';
 import '../../widgets/glass_card.dart';
 import 'daily_question_screen.dart';
 
@@ -17,6 +19,7 @@ class QuestionVaultScreen extends StatefulWidget {
 class _QuestionVaultScreenState extends State<QuestionVaultScreen> {
   QuestionCategory? _selectedCategory;
   QuestionIntensity? _selectedIntensity;
+  bool _favoritesOnly = false;
 
   @override
   Widget build(BuildContext context) {
@@ -26,7 +29,17 @@ class _QuestionVaultScreenState extends State<QuestionVaultScreen> {
       (p) => p.questions,
     );
 
+    final favorites = context.select<AppStateProvider, Set<String>>(
+      (p) => p.favoriteQuestions,
+    );
+    final loc = AppLocalizations(
+      context.select<AppStateProvider, Locale>((p) => p.locale),
+    );
+
     var filtered = allQuestions;
+    if (_favoritesOnly) {
+      filtered = filtered.where((q) => favorites.contains(q.id)).toList();
+    }
     if (_selectedCategory != null) {
       filtered =
           filtered.where((q) => q.category == _selectedCategory).toList();
@@ -53,6 +66,15 @@ class _QuestionVaultScreenState extends State<QuestionVaultScreen> {
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
             child: Row(
               children: [
+                FilterChip(
+                  key: const ValueKey('vault-favorites'),
+                  avatar: const Text('❤️', style: TextStyle(fontSize: 14)),
+                  label: Text(loc.t('favorites')),
+                  selected: _favoritesOnly,
+                  onSelected:
+                      (selected) => setState(() => _favoritesOnly = selected),
+                ),
+                const SizedBox(width: 8),
                 FilterChip(
                   label: Text(isTr ? 'Tümü' : 'All'),
                   selected: _selectedCategory == null,
@@ -149,10 +171,16 @@ class _QuestionVaultScreenState extends State<QuestionVaultScreen> {
             child:
                 filtered.isEmpty
                     ? Center(
-                      child: Text(
-                        isTr
-                            ? 'Seçilen filtrede soru bulunamadı.'
-                            : 'No questions match this filter.',
+                      child: Padding(
+                        padding: const EdgeInsets.all(32),
+                        child: Text(
+                          _favoritesOnly && favorites.isEmpty
+                              ? loc.t('favoritesEmpty')
+                              : (isTr
+                                  ? 'Seçilen filtrede soru bulunamadı.'
+                                  : 'No questions match this filter.'),
+                          textAlign: TextAlign.center,
+                        ),
                       ),
                     )
                     : ListView.builder(
@@ -182,6 +210,9 @@ class _QuestionVaultScreenState extends State<QuestionVaultScreen> {
                               isBoth: isBoth,
                               isDark: isDark,
                               isTr: isTr,
+                              favoriteButton: FavoriteQuestionButton(
+                                questionId: q.id,
+                              ),
                               onTap: () {
                                 final provider =
                                     context.read<AppStateProvider>();
@@ -303,6 +334,7 @@ class QuestionVaultItemCard extends StatelessWidget {
   final bool isDark;
   final bool isTr;
   final VoidCallback onTap;
+  final Widget? favoriteButton;
 
   const QuestionVaultItemCard({
     super.key,
@@ -312,6 +344,7 @@ class QuestionVaultItemCard extends StatelessWidget {
     required this.isDark,
     required this.isTr,
     required this.onTap,
+    this.favoriteButton,
   });
 
   @override
@@ -400,6 +433,7 @@ class QuestionVaultItemCard extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 8),
+          if (favoriteButton != null) favoriteButton!,
           const Icon(
             Icons.arrow_forward_ios_rounded,
             size: 14,

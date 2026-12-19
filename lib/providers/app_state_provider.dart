@@ -81,6 +81,7 @@ class AppStateProvider extends ChangeNotifier {
 
   Map<String, String> _partnerMoods = {};
   Map<String, String> _loveLanguages = {};
+  Set<String> _favoriteQuestions = {};
   DateTime? _lastNudgeTime;
   String? _lastNudgeSenderId;
   String? _lastNudgeMessage;
@@ -173,6 +174,10 @@ class AppStateProvider extends ChangeNotifier {
       _questions.isNotEmpty
           ? _questions[currentQuestionIndex % _questions.length]
           : null;
+
+  Set<String> get favoriteQuestions => _favoriteQuestions;
+  bool isFavoriteQuestion(String questionId) =>
+      _favoriteQuestions.contains(questionId);
 
   Map<String, List<AnswerModel>> get answersMap => _answersMap;
   List<ActivityModel> get activities => _activities;
@@ -764,6 +769,7 @@ class AppStateProvider extends ChangeNotifier {
 
     _partnerMoods = _storage.getPartnerMoods();
     _loveLanguages = _storage.getLoveLanguages();
+    _favoriteQuestions = _storage.getFavoriteQuestions();
     _lastNudgeTime = _storage.getLastNudgeTime();
     _lastNudgeSenderId = _storage.getLastNudgeSender();
     _lastNudgeMessage = _storage.getLastNudgeMessage();
@@ -1146,6 +1152,16 @@ class AppStateProvider extends ChangeNotifier {
     );
     _storage.saveCouple(_couple!);
     _syncCouple();
+    notifyListeners();
+  }
+
+  /// Adds a question to this phone's favorites, or takes it off the list.
+  void toggleFavoriteQuestion(String questionId) {
+    _favoriteQuestions =
+        isFavoriteQuestion(questionId)
+            ? _favoriteQuestions.difference({questionId})
+            : {..._favoriteQuestions, questionId};
+    _storage.saveFavoriteQuestions(_favoriteQuestions);
     notifyListeners();
   }
 

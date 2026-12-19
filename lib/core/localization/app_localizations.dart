@@ -237,6 +237,12 @@ class AppLocalizations {
       // No special dates
       'datesEmpty':
           'No special dates yet. Add the next day you are looking forward to 💛',
+      // Favorite questions
+      'favorites': 'Favorites',
+      'favoriteAdd': 'Add to favorites',
+      'favoriteRemove': 'Remove from favorites',
+      'favoritesEmpty':
+          'No favorites yet. Tap the heart on a question you want to come back to.',
     },
 
     // ==========================================
@@ -445,6 +451,12 @@ class AppLocalizations {
       // No special dates
       'datesEmpty':
           'Henüz özel gün yok. Heyecanla beklediğiniz bir sonraki günü ekleyin 💛',
+      // Favorite questions
+      'favorites': 'Favoriler',
+      'favoriteAdd': 'Favorilere ekle',
+      'favoriteRemove': 'Favorilerden çıkar',
+      'favoritesEmpty':
+          'Henüz favori yok. Geri dönmek istediğiniz sorunun kalbine dokunun.',
     },
 
     // ==========================================
@@ -637,6 +649,12 @@ class AppLocalizations {
       'datePast': 'مضى',
       // No special dates
       'datesEmpty': 'لا توجد أيام مميزة بعد. أضيفا اليوم الذي تتطلعان إليه 💛',
+      // Favorite questions
+      'favorites': 'المفضلة',
+      'favoriteAdd': 'إضافة إلى المفضلة',
+      'favoriteRemove': 'إزالة من المفضلة',
+      'favoritesEmpty':
+          'لا توجد أسئلة مفضلة بعد. اضغط على القلب بجانب سؤال تود العودة إليه.',
     },
 
     // ==========================================
@@ -836,6 +854,12 @@ class AppLocalizations {
       // No special dates
       'datesEmpty':
           'هنوز روز ویژه‌ای ندارید. روزی را که چشم‌به‌راهش هستید اضافه کنید 💛',
+      // Favorite questions
+      'favorites': 'موردعلاقه‌ها',
+      'favoriteAdd': 'افزودن به موردعلاقه‌ها',
+      'favoriteRemove': 'حذف از موردعلاقه‌ها',
+      'favoritesEmpty':
+          'هنوز پرسش موردعلاقه‌ای ندارید. روی قلب پرسشی بزنید که می‌خواهید به آن برگردید.',
     },
 
     // ==========================================
@@ -1040,6 +1064,12 @@ class AppLocalizations {
       // No special dates
       'datesEmpty':
           'Noch keine besonderen Tage. Fügt den nächsten Tag hinzu, auf den ihr euch freut 💛',
+      // Favorite questions
+      'favorites': 'Favoriten',
+      'favoriteAdd': 'Zu Favoriten hinzufügen',
+      'favoriteRemove': 'Aus Favoriten entfernen',
+      'favoritesEmpty':
+          'Noch keine Favoriten. Tippe auf das Herz einer Frage, zu der du zurückkehren möchtest.',
     },
 
     // ==========================================
@@ -1240,6 +1270,12 @@ class AppLocalizations {
       // No special dates
       'datesEmpty':
           'Aún no hay fechas especiales. Añadid el próximo día que os hace ilusión 💛',
+      // Favorite questions
+      'favorites': 'Favoritas',
+      'favoriteAdd': 'Añadir a favoritas',
+      'favoriteRemove': 'Quitar de favoritas',
+      'favoritesEmpty':
+          'Aún no hay favoritas. Toca el corazón de una pregunta a la que quieras volver.',
     },
 
     // ==========================================
@@ -1442,6 +1478,12 @@ class AppLocalizations {
       // No special dates
       'datesEmpty':
           'Pas encore de date spéciale. Ajoutez le prochain jour que vous attendez 💛',
+      // Favorite questions
+      'favorites': 'Favoris',
+      'favoriteAdd': 'Ajouter aux favoris',
+      'favoriteRemove': 'Retirer des favoris',
+      'favoritesEmpty':
+          'Pas encore de favoris. Touchez le cœur d\'une question à laquelle vous voulez revenir.',
     },
 
     // ==========================================
@@ -1642,6 +1684,12 @@ class AppLocalizations {
       // No special dates
       'datesEmpty':
           'Ancora nessuna data speciale. Aggiungete il prossimo giorno che aspettate 💛',
+      // Favorite questions
+      'favorites': 'Preferite',
+      'favoriteAdd': 'Aggiungi alle preferite',
+      'favoriteRemove': 'Rimuovi dalle preferite',
+      'favoritesEmpty':
+          'Ancora nessuna preferita. Tocca il cuore di una domanda a cui vuoi tornare.',
     },
   };
 

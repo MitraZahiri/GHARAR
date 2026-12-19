@@ -5,6 +5,7 @@ import '../../../core/theme/app_text_styles.dart';
 import '../../../models/question_model.dart';
 import '../../../models/user_model.dart';
 import '../../../providers/app_state_provider.dart';
+import '../../widgets/favorite_question_button.dart';
 import '../../widgets/glass_card.dart';
 import '../../widgets/gradient_button.dart';
 import 'answer_reveal_screen.dart';
@@ -94,6 +95,7 @@ class _DailyQuestionScreenState extends State<DailyQuestionScreen> {
           ).copyWith(fontWeight: FontWeight.w700),
         ),
         actions: [
+          FavoriteQuestionButton(questionId: question.id),
           IconButton(
             icon: const Icon(Icons.auto_stories_rounded),
             tooltip: isTr ? 'Tüm Soruları Gör' : 'Browse Question Vault',
