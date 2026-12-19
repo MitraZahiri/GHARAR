@@ -4,11 +4,13 @@ import 'package:provider/provider.dart';
 import '../../../core/localization/app_localizations.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
+import '../../../core/utils/journal_search.dart';
 import '../../../models/journal_entry_model.dart';
 import '../../../models/milestone_model.dart';
 import '../../../providers/app_state_provider.dart';
 import '../../widgets/confirm_delete_dialog.dart';
 import '../../widgets/glass_card.dart';
+import '../../widgets/journal_filter_bar.dart';
 import '../../widgets/romantic_app_bar.dart';
 import 'add_memory_modal.dart';
 import 'special_dates_screen.dart';
@@ -154,8 +156,22 @@ class _MemoriesHubScreenState extends State<MemoriesHubScreen>
 }
 
 /// Dedicated view for couple journal entries with granular rebuilds.
-class CoupleJournalTabView extends StatelessWidget {
+class CoupleJournalTabView extends StatefulWidget {
   const CoupleJournalTabView({super.key});
+
+  @override
+  State<CoupleJournalTabView> createState() => _CoupleJournalTabViewState();
+}
+
+class _CoupleJournalTabViewState extends State<CoupleJournalTabView> {
+  final _searchController = TextEditingController();
+  String? _mood;
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -177,11 +193,45 @@ class CoupleJournalTabView extends StatelessWidget {
       );
     }
 
+    final loc = AppLocalizations(
+      context.select<AppStateProvider, Locale>((p) => p.locale),
+    );
+    final moods = {for (final entry in list) entry.moodEmoji}.toList();
+    final mood = moods.contains(_mood) ? _mood : null;
+    final visible = searchJournal(
+      list,
+      query: _searchController.text,
+      moodEmoji: mood,
+    );
+
     return ListView.builder(
       padding: const EdgeInsets.only(left: 16, right: 16, top: 12, bottom: 80),
-      itemCount: list.length,
+      itemCount: visible.length + 1,
       itemBuilder: (context, index) {
-        final entry = list[index];
+        if (index == 0) {
+          return Column(
+            children: [
+              JournalFilterBar(
+                controller: _searchController,
+                moods: moods,
+                selectedMood: mood,
+                loc: loc,
+                onQueryChanged: () => setState(() {}),
+                onMoodChanged: (value) => setState(() => _mood = value),
+              ),
+              if (visible.isEmpty)
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 24),
+                  child: Text(
+                    loc.t('journalNoMatch'),
+                    textAlign: TextAlign.center,
+                    style: AppTextStyles.bodyMedium(isDark: isDark),
+                  ),
+                ),
+            ],
+          );
+        }
+        final entry = visible[index - 1];
         return JournalEntryCard(
           key: ValueKey(entry.id),
           entry: entry,

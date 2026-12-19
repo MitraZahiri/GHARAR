@@ -212,6 +212,10 @@ class AppLocalizations {
       'deleteConfirm':
           '“{item}” will be deleted for both of you. This can\'t be undone.',
       'deleteAction': 'Delete',
+      // Journal search
+      'journalSearchHint': 'Search your memories',
+      'journalSearchClear': 'Clear search',
+      'journalNoMatch': 'No memories match your search.',
     },
 
     // ==========================================
@@ -395,6 +399,10 @@ class AppLocalizations {
       'deleteConfirm':
           '“{item}” ikiniz için de silinecek. Bu işlem geri alınamaz.',
       'deleteAction': 'Sil',
+      // Journal search
+      'journalSearchHint': 'Anılarınızda arayın',
+      'journalSearchClear': 'Aramayı temizle',
+      'journalNoMatch': 'Aramanızla eşleşen anı yok.',
     },
 
     // ==========================================
@@ -563,6 +571,10 @@ class AppLocalizations {
       'deleteTitle': 'حذف؟',
       'deleteConfirm': 'سيُحذف «{item}» لديكما معًا، ولا يمكن التراجع عن ذلك.',
       'deleteAction': 'حذف',
+      // Journal search
+      'journalSearchHint': 'ابحثا في ذكرياتكما',
+      'journalSearchClear': 'مسح البحث',
+      'journalNoMatch': 'لا توجد ذكريات تطابق البحث.',
     },
 
     // ==========================================
@@ -737,6 +749,10 @@ class AppLocalizations {
       'deleteConfirm':
           '«{item}» برای هر دوی شما حذف می‌شود و قابل بازگشت نیست.',
       'deleteAction': 'حذف',
+      // Journal search
+      'journalSearchHint': 'جست‌وجو در خاطرات',
+      'journalSearchClear': 'پاک کردن جست‌وجو',
+      'journalNoMatch': 'خاطره‌ای با این جست‌وجو پیدا نشد.',
     },
 
     // ==========================================
@@ -916,6 +932,10 @@ class AppLocalizations {
       'deleteConfirm':
           '„{item}“ wird für euch beide gelöscht. Das kann nicht rückgängig gemacht werden.',
       'deleteAction': 'Löschen',
+      // Journal search
+      'journalSearchHint': 'Erinnerungen durchsuchen',
+      'journalSearchClear': 'Suche löschen',
+      'journalNoMatch': 'Keine Erinnerung passt zu deiner Suche.',
     },
 
     // ==========================================
@@ -1091,6 +1111,10 @@ class AppLocalizations {
       'deleteConfirm':
           '«{item}» se eliminará para los dos. Esta acción no se puede deshacer.',
       'deleteAction': 'Eliminar',
+      // Journal search
+      'journalSearchHint': 'Busca en vuestros recuerdos',
+      'journalSearchClear': 'Borrar búsqueda',
+      'journalNoMatch': 'Ningún recuerdo coincide con la búsqueda.',
     },
 
     // ==========================================
@@ -1268,6 +1292,10 @@ class AppLocalizations {
       'deleteConfirm':
           '« {item} » sera supprimé pour vous deux. Cette action est irréversible.',
       'deleteAction': 'Supprimer',
+      // Journal search
+      'journalSearchHint': 'Rechercher dans vos souvenirs',
+      'journalSearchClear': 'Effacer la recherche',
+      'journalNoMatch': 'Aucun souvenir ne correspond à la recherche.',
     },
 
     // ==========================================
@@ -1443,6 +1471,10 @@ class AppLocalizations {
       'deleteConfirm':
           '“{item}” verrà eliminato per entrambi. L\'operazione non può essere annullata.',
       'deleteAction': 'Elimina',
+      // Journal search
+      'journalSearchHint': 'Cerca nei vostri ricordi',
+      'journalSearchClear': 'Cancella ricerca',
+      'journalNoMatch': 'Nessun ricordo corrisponde alla ricerca.',
     },
   };
 
