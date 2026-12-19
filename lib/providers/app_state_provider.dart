@@ -11,6 +11,7 @@ import '../models/challenge_model.dart';
 import '../models/shared_interest_model.dart';
 import '../models/journal_entry_model.dart';
 import '../models/milestone_model.dart';
+import '../models/relationship_stats.dart';
 import '../models/special_date_model.dart';
 import '../models/ai_message_model.dart';
 import '../models/love_note_model.dart';
@@ -309,6 +310,14 @@ class AppStateProvider extends ChangeNotifier {
               : c.copyWith(nextMeetingDate: date),
     );
   }
+
+  RelationshipStats get relationshipStats => RelationshipStats(
+    sharedAnswers: _answersMap.keys.where(isBothAnswered).length,
+    memories: _journalEntries.length,
+    loveNotes: _loveNotes.length,
+    dateIdeas: _activities.where((a) => a.isCompleted).length,
+    challenges: _challenges.where((c) => c.isCompleted).length,
+  );
 
   /// Full days since the couple got together, or null without a couple.
   int? get daysTogether {

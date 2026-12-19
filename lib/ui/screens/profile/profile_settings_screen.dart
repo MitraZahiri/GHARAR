@@ -14,6 +14,7 @@ import '../../widgets/soul_connection_art.dart';
 import '../../widgets/theme_mode_card.dart';
 import '../../widgets/together_since_button.dart';
 import '../../widgets/unlink_partner_button.dart';
+import 'relationship_stats_screen.dart';
 import 'subscription_screen.dart';
 
 class ProfileSettingsScreen extends StatelessWidget {
@@ -201,7 +202,14 @@ class ProfileSettingsScreen extends StatelessWidget {
 
             const SizedBox(height: 20),
 
-            const DaysTogetherCard(),
+            DaysTogetherCard(
+              onTap:
+                  () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => const RelationshipStatsScreen(),
+                    ),
+                  ),
+            ),
 
             const SizedBox(height: 20),
 

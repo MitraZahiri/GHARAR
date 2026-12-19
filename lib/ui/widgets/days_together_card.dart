@@ -9,7 +9,9 @@ import 'glass_card.dart';
 
 /// How many days the couple has been together and what they celebrate next.
 class DaysTogetherCard extends StatelessWidget {
-  const DaysTogetherCard({super.key});
+  final VoidCallback? onTap;
+
+  const DaysTogetherCard({super.key, this.onTap});
 
   String _milestoneText(AppLocalizations loc, RelationshipMilestone next) {
     final name = loc.format(next.isYears ? 'milestoneYears' : 'milestoneDays', {
@@ -36,6 +38,7 @@ class DaysTogetherCard extends StatelessWidget {
     if (days == null || next == null) return const SizedBox.shrink();
 
     return GlassCard(
+      onTap: onTap,
       padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
       child: Row(
         children: [
@@ -78,6 +81,12 @@ class DaysTogetherCard extends StatelessWidget {
               ],
             ),
           ),
+          if (onTap != null)
+            const Icon(
+              Icons.arrow_forward_ios_rounded,
+              size: 14,
+              color: AppColors.lightTextMuted,
+            ),
         ],
       ),
     );

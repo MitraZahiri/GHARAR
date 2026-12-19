@@ -243,6 +243,15 @@ class AppLocalizations {
       'favoriteRemove': 'Remove from favorites',
       'favoritesEmpty':
           'No favorites yet. Tap the heart on a question you want to come back to.',
+      // Us in numbers
+      'statsTitle': 'Us in numbers',
+      'statsAnswers': 'Questions you both answered',
+      'statsMemories': 'Memories in your journal',
+      'statsNotes': 'Love notes between you',
+      'statsDates': 'Date ideas you tried',
+      'statsChallenges': 'Challenges completed',
+      'statsEmpty':
+          'Your story starts here. These numbers grow with every moment you share 🌱',
     },
 
     // ==========================================
@@ -457,6 +466,15 @@ class AppLocalizations {
       'favoriteRemove': 'Favorilerden çıkar',
       'favoritesEmpty':
           'Henüz favori yok. Geri dönmek istediğiniz sorunun kalbine dokunun.',
+      // Us in numbers
+      'statsTitle': 'Rakamlarla biz',
+      'statsAnswers': 'İkinizin de yanıtladığı sorular',
+      'statsMemories': 'Günlüğünüzdeki anılar',
+      'statsNotes': 'Aranızdaki sevgi notları',
+      'statsDates': 'Denediğiniz randevu fikirleri',
+      'statsChallenges': 'Tamamlanan görevler',
+      'statsEmpty':
+          'Hikâyeniz burada başlıyor. Bu rakamlar paylaştığınız her anla büyür 🌱',
     },
 
     // ==========================================
@@ -655,6 +673,15 @@ class AppLocalizations {
       'favoriteRemove': 'إزالة من المفضلة',
       'favoritesEmpty':
           'لا توجد أسئلة مفضلة بعد. اضغط على القلب بجانب سؤال تود العودة إليه.',
+      // Us in numbers
+      'statsTitle': 'نحن بالأرقام',
+      'statsAnswers': 'أسئلة أجبتما عنها معًا',
+      'statsMemories': 'ذكريات في يومياتكما',
+      'statsNotes': 'رسائل الحب بينكما',
+      'statsDates': 'أفكار مواعيد جربتماها',
+      'statsChallenges': 'تحديات مكتملة',
+      'statsEmpty':
+          'قصتكما تبدأ هنا. تكبر هذه الأرقام مع كل لحظة تتشاركانها 🌱',
     },
 
     // ==========================================
@@ -860,6 +887,15 @@ class AppLocalizations {
       'favoriteRemove': 'حذف از موردعلاقه‌ها',
       'favoritesEmpty':
           'هنوز پرسش موردعلاقه‌ای ندارید. روی قلب پرسشی بزنید که می‌خواهید به آن برگردید.',
+      // Us in numbers
+      'statsTitle': 'ما به روایت اعداد',
+      'statsAnswers': 'پرسش‌هایی که هر دو پاسخ داده‌اید',
+      'statsMemories': 'خاطره‌های دفترتان',
+      'statsNotes': 'یادداشت‌های عاشقانه‌ی شما',
+      'statsDates': 'ایده‌های قراری که امتحان کرده‌اید',
+      'statsChallenges': 'چالش‌های انجام‌شده',
+      'statsEmpty':
+          'داستان شما از اینجا آغاز می‌شود. این عددها با هر لحظه‌ی مشترک بیشتر می‌شوند 🌱',
     },
 
     // ==========================================
@@ -1070,6 +1106,15 @@ class AppLocalizations {
       'favoriteRemove': 'Aus Favoriten entfernen',
       'favoritesEmpty':
           'Noch keine Favoriten. Tippe auf das Herz einer Frage, zu der du zurückkehren möchtest.',
+      // Us in numbers
+      'statsTitle': 'Wir in Zahlen',
+      'statsAnswers': 'Fragen, die ihr beide beantwortet habt',
+      'statsMemories': 'Erinnerungen im Tagebuch',
+      'statsNotes': 'Liebesnachrichten zwischen euch',
+      'statsDates': 'Ausprobierte Date-Ideen',
+      'statsChallenges': 'Geschaffte Challenges',
+      'statsEmpty':
+          'Eure Geschichte beginnt hier. Diese Zahlen wachsen mit jedem gemeinsamen Moment 🌱',
     },
 
     // ==========================================
@@ -1276,6 +1321,15 @@ class AppLocalizations {
       'favoriteRemove': 'Quitar de favoritas',
       'favoritesEmpty':
           'Aún no hay favoritas. Toca el corazón de una pregunta a la que quieras volver.',
+      // Us in numbers
+      'statsTitle': 'Nosotros en números',
+      'statsAnswers': 'Preguntas que respondisteis los dos',
+      'statsMemories': 'Recuerdos en vuestro diario',
+      'statsNotes': 'Notas de amor entre vosotros',
+      'statsDates': 'Ideas de citas que probasteis',
+      'statsChallenges': 'Retos completados',
+      'statsEmpty':
+          'Vuestra historia empieza aquí. Estos números crecen con cada momento compartido 🌱',
     },
 
     // ==========================================
@@ -1484,6 +1538,15 @@ class AppLocalizations {
       'favoriteRemove': 'Retirer des favoris',
       'favoritesEmpty':
           'Pas encore de favoris. Touchez le cœur d\'une question à laquelle vous voulez revenir.',
+      // Us in numbers
+      'statsTitle': 'Nous en chiffres',
+      'statsAnswers': 'Questions auxquelles vous avez répondu tous les deux',
+      'statsMemories': 'Souvenirs dans votre journal',
+      'statsNotes': 'Mots doux entre vous',
+      'statsDates': 'Idées de rendez-vous essayées',
+      'statsChallenges': 'Défis relevés',
+      'statsEmpty':
+          'Votre histoire commence ici. Ces chiffres grandissent à chaque moment partagé 🌱',
     },
 
     // ==========================================
@@ -1690,6 +1753,15 @@ class AppLocalizations {
       'favoriteRemove': 'Rimuovi dalle preferite',
       'favoritesEmpty':
           'Ancora nessuna preferita. Tocca il cuore di una domanda a cui vuoi tornare.',
+      // Us in numbers
+      'statsTitle': 'Noi in numeri',
+      'statsAnswers': 'Domande a cui avete risposto entrambi',
+      'statsMemories': 'Ricordi nel vostro diario',
+      'statsNotes': 'Bigliettini d\'amore tra voi',
+      'statsDates': 'Idee per appuntamenti provate',
+      'statsChallenges': 'Sfide completate',
+      'statsEmpty':
+          'La vostra storia inizia qui. Questi numeri crescono con ogni momento condiviso 🌱',
     },
   };
 
