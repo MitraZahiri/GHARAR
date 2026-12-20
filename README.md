@@ -4,7 +4,7 @@
 [![GHARAR Flutter CI](https://github.com/MitraZahiri/GHARAR/actions/workflows/ci.yml/badge.svg)](https://github.com/MitraZahiri/GHARAR/actions/workflows/ci.yml)
 [![Flutter](https://img.shields.io/badge/Flutter-3.29.0-02569B?logo=flutter)](https://flutter.dev)
 [![Dart](https://img.shields.io/badge/Dart-3.7.0-0175C2?logo=dart)](https://dart.dev)
-[![Release](https://img.shields.io/badge/Release-v1.0.3-8E2A40)](https://github.com/MitraZahiri/GHARAR/releases)
+![Status](https://img.shields.io/badge/Status-In%20development-8E2A40)
 [![License](https://img.shields.io/badge/License-MIT-E2B774)](#)
 
 ---
